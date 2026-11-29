@@ -248,10 +248,37 @@ add_filter(
 			return esc_html__( 'Hidden', 'bloomstyle-store' );
 		}
 		if ( in_array( (int) $term_id, bloomstyle_sold_out_hidden_categories(), true ) ) {
-			return esc_html__( 'Hidden (from main category)', 'bloomstyle-store' );
+			return '<span title="' . esc_attr__( 'Hidden because its main category hides sold-out items.', 'bloomstyle-store' ) . '">' . esc_html__( 'Hidden, via main', 'bloomstyle-store' ) . '</span>';
 		}
 		return '<span aria-hidden="true">&ndash;</span>';
 	},
 	10,
 	3
+);
+
+// The category list has many columns; give the store's own a fixed width so
+// their headings are not squeezed into one letter per line.
+add_action(
+	'admin_head-edit-tags.php',
+	function () {
+		$screen = get_current_screen();
+		if ( ! $screen || 'edit-product_cat' !== $screen->id ) {
+			return;
+		}
+		echo '<style>.wp-list-table .column-bs_weight{width:64px}.wp-list-table .column-bs_sold_out,.wp-list-table .column-bs_koko{width:88px}.wp-list-table .column-bs_weight,.wp-list-table .column-bs_sold_out,.wp-list-table .column-bs_koko{white-space:nowrap}</style>';
+	}
+);
+
+// The category list shares its space with the "Add new category" form, so the
+// extra columns start hidden. Screen Options (top right) shows them again.
+add_filter(
+	'default_hidden_columns',
+	function ( $hidden, $screen ) {
+		if ( $screen && 'edit-product_cat' === $screen->id ) {
+			$hidden = array_merge( (array) $hidden, array( 'description', 'bs_weight', 'bs_sold_out', 'bs_koko' ) );
+		}
+		return $hidden;
+	},
+	10,
+	2
 );

@@ -86,7 +86,7 @@ add_action( 'edited_product_cat', 'bloomstyle_save_category_weight' );
 add_filter(
 	'manage_edit-product_cat_columns',
 	function ( $columns ) {
-		$columns['bs_weight'] = __( 'Delivery weight', 'bloomstyle-store' );
+		$columns['bs_weight'] = __( 'Weight', 'bloomstyle-store' );
 		return $columns;
 	}
 );

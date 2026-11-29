@@ -241,13 +241,14 @@ add_filter(
 		if ( 'bs_koko' !== $column ) {
 			return $content;
 		}
+		// Short words keep the column narrow; the full reason shows on hover.
 		if ( 'yes' === get_term_meta( $term_id, BLOOMSTYLE_KOKO_META, true ) ) {
-			return esc_html__( 'Allowed', 'bloomstyle-store' );
+			return esc_html__( 'Yes', 'bloomstyle-store' );
 		}
 		if ( in_array( (int) $term_id, bloomstyle_koko_categories(), true ) ) {
-			return esc_html__( 'Allowed (from main category)', 'bloomstyle-store' );
+			return '<span title="' . esc_attr__( 'Allowed because its main category allows Koko.', 'bloomstyle-store' ) . '">' . esc_html__( 'Yes, via main', 'bloomstyle-store' ) . '</span>';
 		}
-		return bloomstyle_koko_categories() ? '<span aria-hidden="true">&ndash;</span>' : esc_html__( 'Allowed (no category chosen)', 'bloomstyle-store' );
+		return bloomstyle_koko_categories() ? '<span aria-hidden="true">&ndash;</span>' : '<span title="' . esc_attr__( 'No category is chosen for Koko, so every category allows it.', 'bloomstyle-store' ) . '">' . esc_html__( 'Yes, all', 'bloomstyle-store' ) . '</span>';
 	},
 	10,
 	3
