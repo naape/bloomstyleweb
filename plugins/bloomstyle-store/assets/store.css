@@ -2751,3 +2751,126 @@ html .woocommerce ul.products li.product .button {
 		transition: none;
 	}
 }
+
+/* ---------- Home page reviews slider ---------- */
+
+/* A row that scrolls sideways: four cards on a computer, two on a tablet, one on a phone. */
+.bs-reviews.bs-reviews--slider {
+	--bs-rs-gap: 16px;
+	--bs-rs-view: 4;
+	display: flex;
+	gap: var(--bs-rs-gap);
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+	padding-bottom: 2px;
+}
+
+.bs-reviews--slider::-webkit-scrollbar {
+	display: none;
+}
+
+.bs-reviews.bs-reviews--slider > li {
+	flex: 0 0 calc((100% - (var(--bs-rs-view) - 1) * var(--bs-rs-gap)) / var(--bs-rs-view));
+	min-width: 0;
+	scroll-snap-align: start;
+}
+
+.bs-rslider__controls {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	margin-top: 18px;
+}
+
+.bs-rslider__dots {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 2px;
+}
+
+.bs-rslider__dot {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+}
+
+.bs-rslider__dot::before {
+	content: "";
+	width: 10px;
+	height: 10px;
+	border: 2px solid var(--bs-primary);
+	border-radius: 50%;
+	background: transparent;
+}
+
+.bs-rslider__dot[aria-current="true"]::before {
+	background: var(--bs-primary);
+}
+
+.bs-rslider__arrow {
+	position: relative;
+	width: 38px;
+	height: 38px;
+	padding: 0;
+	border: 1px solid var(--bs-line);
+	border-radius: 50%;
+	background: #fff;
+	color: var(--bs-primary);
+	cursor: pointer;
+}
+
+.bs-rslider__arrow::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 9px;
+	height: 9px;
+	border-top: 2px solid currentColor;
+	border-left: 2px solid currentColor;
+	transform: translate(-30%, -50%) rotate(-45deg);
+}
+
+.bs-rslider__arrow--next::before {
+	transform: translate(-70%, -50%) rotate(135deg);
+}
+
+.bs-rslider__arrow:hover,
+.bs-rslider__arrow:focus-visible {
+	border-color: var(--bs-primary);
+}
+
+@media (max-width: 921px) {
+	.bs-reviews.bs-reviews--slider {
+		--bs-rs-view: 2;
+	}
+}
+
+@media (max-width: 600px) {
+	.bs-reviews.bs-reviews--slider {
+		--bs-rs-view: 1;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.bs-reviews--slider {
+		scroll-behavior: smooth;
+	}
+}
+
+.bs-rslider__count {
+	min-width: 64px;
+	color: var(--bs-muted);
+	font-size: 14px;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+}

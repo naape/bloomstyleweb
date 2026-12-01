@@ -151,7 +151,7 @@ function bloomstyle_review_card( $review, $words = 0 ) {
 add_shortcode(
 	'bloomstyle_reviews',
 	function ( $atts ) {
-		$atts  = shortcode_atts( array( 'limit' => 6 ), $atts );
+		$atts  = shortcode_atts( array( 'limit' => 20 ), $atts );
 		$query = bloomstyle_published_reviews( absint( $atts['limit'] ) );
 		$url   = bloomstyle_reviews_page_url();
 		list( $average, $total ) = bloomstyle_review_summary();
@@ -165,11 +165,14 @@ add_shortcode(
 		$html .= '</div>';
 		/* translators: 1: average rating, 2: number of reviews. */
 		$html .= '<p class="bs-reviews__summary">' . bloomstyle_review_stars( (int) round( $average ) ) . ' ' . esc_html( sprintf( _n( '%1$s out of 5 from %2$d review', '%1$s out of 5 from %2$d reviews', $total, 'bloomstyle-store' ), number_format_i18n( $average, 1 ), $total ) ) . '</p>';
-		$html .= '<ul class="bs-reviews">';
+		// The newest reviews turn like a slider, four at a time on a computer.
+		wp_enqueue_script( 'bloomstyle-review-slider', BLOOMSTYLE_STORE_URL . 'assets/review-slider.js', array(), BLOOMSTYLE_STORE_VERSION, true );
+		$html .= '<div class="bs-rslider" data-bs-rslider data-prev="' . esc_attr__( 'Previous reviews', 'bloomstyle-store' ) . '" data-next="' . esc_attr__( 'Next reviews', 'bloomstyle-store' ) . '" data-page="' . esc_attr__( 'Show reviews', 'bloomstyle-store' ) . '">';
+		$html .= '<ul class="bs-reviews bs-reviews--slider">';
 		foreach ( $query->posts as $review ) {
 			$html .= bloomstyle_review_card( $review, 40 );
 		}
-		return $html . '</ul></div></section>';
+		return $html . '</ul></div></div></section>';
 	}
 );
 
