@@ -183,6 +183,9 @@ function bloomstyle_sanitize_settings( $input ) {
 	$clean['couriers']        = sanitize_textarea_field( isset( $input['couriers'] ) ? $input['couriers'] : '' );
 	// Forms that do not show the colour choice keep the stored one.
 	$clean['colour_scheme']   = isset( $input['colour_scheme'] ) && array_key_exists( $input['colour_scheme'], bloomstyle_colour_schemes() ) ? $input['colour_scheme'] : bloomstyle_colour_scheme();
+	// The hidden 0 on the form makes an untick arrive as 0, not as missing.
+	$clean['snow_on']         = empty( $input['snow_on'] ) ? 0 : 1;
+	$clean['snow_until']      = bloomstyle_clean_snow_until( isset( $input['snow_until'] ) ? $input['snow_until'] : '' );
 	$clean['business_hours']  = sanitize_textarea_field( isset( $input['business_hours'] ) ? $input['business_hours'] : '' );
 	foreach ( array( 'weight_included', 'weight_extra_fee' ) as $key ) {
 		$clean[ $key ] = max( 0, (float) ( isset( $input[ $key ] ) ? $input[ $key ] : 0 ) );
@@ -436,6 +439,19 @@ function bloomstyle_render_settings() {
 		echo '</label>';
 	}
 	echo '<p class="description">' . esc_html__( 'Switch any time and click Save Changes; the whole site changes at once. Clear the site cache afterwards so every visitor sees it.', 'bloomstyle-store' ) . '</p></fieldset></td></tr></table>';
+
+	echo '<h2>' . esc_html__( 'Falling snow', 'bloomstyle-store' ) . '</h2><table class="form-table" role="presentation">';
+	echo '<tr><th scope="row">' . esc_html__( 'Snow', 'bloomstyle-store' ) . '</th><td>';
+	echo '<input type="hidden" name="bloomstyle_store_settings[snow_on]" value="0">';
+	echo '<label for="bloomstyle-snow_on"><input type="checkbox" id="bloomstyle-snow_on" name="bloomstyle_store_settings[snow_on]" value="1"' . checked( (int) bloomstyle_setting( 'snow_on' ), 1, false ) . '> ' . esc_html__( 'Show falling snow on the website', 'bloomstyle-store' ) . '</label>';
+	echo '<p class="description">' . esc_html__( 'Untick and save to stop it at once. It never covers buttons, and it is left out of the cart and checkout.', 'bloomstyle-store' ) . '</p></td></tr>';
+	echo '<tr><th scope="row"><label for="bloomstyle-snow_until">' . esc_html__( 'Last day', 'bloomstyle-store' ) . '</label></th><td>';
+	echo '<input type="date" id="bloomstyle-snow_until" name="bloomstyle_store_settings[snow_until]" value="' . esc_attr( bloomstyle_setting( 'snow_until' ) ) . '">';
+	echo '<p class="description">' . esc_html__( 'Optional. The snow stops by itself after this day. Leave empty to keep it until you untick the box.', 'bloomstyle-store' ) . '</p>';
+	if ( bloomstyle_setting( 'snow_on' ) && ! bloomstyle_snow_active() ) {
+		echo '<p class="description"><strong>' . esc_html__( 'The last day has passed, so the snow is not showing now.', 'bloomstyle-store' ) . '</strong></p>';
+	}
+	echo '</td></tr></table>';
 
 	echo '<h2>' . esc_html__( 'Announcement bar', 'bloomstyle-store' ) . '</h2><table class="form-table" role="presentation">';
 	bloomstyle_field( 'promo_text', __( 'Message', 'bloomstyle-store' ), __( 'Shown above the header on every page. Leave empty to hide the bar.', 'bloomstyle-store' ) );

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Bloom Style Store
  * Description:       Sri Lanka localisation and custom store features for Bloom Style.
- * Version:           1.50.1
+ * Version:           1.51.0
  * Requires at least: 7.0
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BLOOMSTYLE_STORE_VERSION', '1.50.1' );
+define( 'BLOOMSTYLE_STORE_VERSION', '1.51.0' );
 define( 'BLOOMSTYLE_STORE_FILE', __FILE__ );
 define( 'BLOOMSTYLE_STORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BLOOMSTYLE_STORE_URL', plugin_dir_url( __FILE__ ) );
@@ -56,6 +56,7 @@ require_once BLOOMSTYLE_STORE_DIR . 'includes/delivery-payment-page.php';
 require_once BLOOMSTYLE_STORE_DIR . 'includes/reviews.php';
 require_once BLOOMSTYLE_STORE_DIR . 'includes/store-reviews.php';
 require_once BLOOMSTYLE_STORE_DIR . 'includes/review-photos.php';
+require_once BLOOMSTYLE_STORE_DIR . 'includes/snow.php';
 require_once BLOOMSTYLE_STORE_DIR . 'includes/registration.php';
 require_once BLOOMSTYLE_STORE_DIR . 'includes/payhere.php';
 require_once BLOOMSTYLE_STORE_DIR . 'includes/free-delivery.php';
