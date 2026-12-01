@@ -26,6 +26,10 @@
 	}
 
 	function current() {
+		// Scrolled to the end counts as the last page, even when it holds fewer cards.
+		if ( track.scrollLeft >= track.scrollWidth - track.clientWidth - 2 ) {
+			return pages() - 1;
+		}
 		var step = cards.length > 1 ? cards[ 1 ].offsetLeft - cards[ 0 ].offsetLeft : track.clientWidth;
 		return Math.round( track.scrollLeft / ( step * perView() ) );
 	}
