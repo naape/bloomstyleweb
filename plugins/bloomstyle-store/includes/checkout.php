@@ -185,6 +185,18 @@ add_filter(
 	}
 );
 
+// Cash on Delivery is ticked each time the checkout page opens. The customer can
+// still pick another way to pay. When Cash on Delivery is not offered, for example
+// above the order limit, WooCommerce ticks the first method instead.
+add_action(
+	'template_redirect',
+	function () {
+		if ( is_checkout() && ! is_wc_endpoint_url() && WC()->session ) {
+			WC()->session->set( 'chosen_payment_method', 'cod' );
+		}
+	}
+);
+
 add_filter(
 	'woocommerce_no_available_payment_methods_message',
 	function ( $message ) {
