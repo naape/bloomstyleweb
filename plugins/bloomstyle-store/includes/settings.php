@@ -185,6 +185,7 @@ function bloomstyle_sanitize_settings( $input ) {
 	$clean['colour_scheme']   = isset( $input['colour_scheme'] ) && array_key_exists( $input['colour_scheme'], bloomstyle_colour_schemes() ) ? $input['colour_scheme'] : bloomstyle_colour_scheme();
 	// The hidden 0 on the form makes an untick arrive as 0, not as missing.
 	$clean['snow_on']         = empty( $input['snow_on'] ) ? 0 : 1;
+	$clean['whatsapp_button'] = empty( $input['whatsapp_button'] ) ? 0 : 1;
 	$clean['snow_until']      = bloomstyle_clean_snow_until( isset( $input['snow_until'] ) ? $input['snow_until'] : '' );
 	$clean['business_hours']  = sanitize_textarea_field( isset( $input['business_hours'] ) ? $input['business_hours'] : '' );
 	foreach ( array( 'weight_included', 'weight_extra_fee' ) as $key ) {
@@ -474,7 +475,10 @@ function bloomstyle_render_settings() {
 	}
 
 	echo '<h2>' . esc_html__( 'Contact details', 'bloomstyle-store' ) . '</h2><table class="form-table" role="presentation">';
-	bloomstyle_field( 'whatsapp_number', __( 'WhatsApp number', 'bloomstyle-store' ), __( 'For example 077 123 4567. Leave empty to hide the WhatsApp button.', 'bloomstyle-store' ) );
+	bloomstyle_field( 'whatsapp_number', __( 'WhatsApp number', 'bloomstyle-store' ), __( 'For example 077 123 4567. Used for the WhatsApp links on the Contact Us page and in order messages.', 'bloomstyle-store' ) );
+	echo '<tr><th scope="row">' . esc_html__( 'WhatsApp button', 'bloomstyle-store' ) . '</th><td>';
+	echo '<input type="hidden" name="bloomstyle_store_settings[whatsapp_button]" value="0">';
+	echo '<label for="bloomstyle-whatsapp_button"><input type="checkbox" id="bloomstyle-whatsapp_button" name="bloomstyle_store_settings[whatsapp_button]" value="1"' . checked( (int) bloomstyle_setting( 'whatsapp_button' ), 1, false ) . '> ' . esc_html__( 'Show the "Chat with us" button in the bottom corner of every page', 'bloomstyle-store' ) . '</label></td></tr>';
 	bloomstyle_field( 'whatsapp_message', __( 'WhatsApp opening message', 'bloomstyle-store' ) );
 	bloomstyle_field( 'phone', __( 'Phone', 'bloomstyle-store' ) );
 	bloomstyle_field( 'email', __( 'Email', 'bloomstyle-store' ), '', 'email' );

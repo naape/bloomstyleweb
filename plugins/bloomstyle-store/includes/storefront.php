@@ -83,7 +83,8 @@ add_action(
 	'wp_footer',
 	function () {
 		$number = bloomstyle_setting( 'whatsapp_number' );
-		if ( '' === $number ) {
+		// Off unless ticked in Bloom Style > Settings.
+		if ( '' === $number || ! bloomstyle_setting( 'whatsapp_button' ) ) {
 			return;
 		}
 		$url     = 'https://wa.me/' . rawurlencode( $number );
