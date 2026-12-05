@@ -311,9 +311,6 @@ add_action(
 					/* translators: %s: order amount. */
 					$notes[] = sprintf( __( 'Free on orders over %s.', 'bloomstyle-store' ), wp_strip_all_tags( wc_price( $over ) ) );
 				}
-				if ( (float) bloomstyle_setting( 'weight_extra_fee' ) > 0 ) {
-					$notes[] = __( 'Larger orders may cost a little more; the exact fee is shown in your cart.', 'bloomstyle-store' );
-				}
 			} else {
 				$title = '';
 			}
