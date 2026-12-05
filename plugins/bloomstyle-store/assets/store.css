@@ -2904,3 +2904,9 @@ html .woocommerce ul.products li.product .button {
 .bs-wa-ask-row {
 	margin: 0 0 16px;
 }
+
+/* Product page: a small gap between Add to cart and the Buy Now button
+   (from the Buy Now plugin). */
+html .woocommerce div.product form.cart .wc-buy-now-btn.wc-buy-now-btn-single {
+	margin-left: 10px;
+}
