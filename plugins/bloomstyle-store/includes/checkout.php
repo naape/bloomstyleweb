@@ -197,6 +197,25 @@ add_action(
 	}
 );
 
+// Checkout order of the ways to pay: Cash on Delivery, bank transfer, PayHere,
+// then any others (such as Koko) in their WooCommerce order.
+add_filter(
+	'woocommerce_available_payment_gateways',
+	function ( $gateways ) {
+		if ( is_admin() && ! wp_doing_ajax() ) {
+			return $gateways;
+		}
+		$first = array();
+		foreach ( array( 'cod', 'bacs', 'payhere' ) as $id ) {
+			if ( isset( $gateways[ $id ] ) ) {
+				$first[ $id ] = $gateways[ $id ];
+			}
+		}
+		return $first + $gateways;
+	},
+	30
+);
+
 add_filter(
 	'woocommerce_no_available_payment_methods_message',
 	function ( $message ) {
