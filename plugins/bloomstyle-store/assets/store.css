@@ -2906,7 +2906,9 @@ html .woocommerce ul.products li.product .button {
 }
 
 /* Product page: a small gap between Add to cart and the Buy Now button
-   (from the Buy Now plugin). */
-html .woocommerce div.product form.cart .wc-buy-now-btn.wc-buy-now-btn-single {
-	margin-left: 10px;
+   (from the Buy Now plugin). The plugin's own style clears the margin, so
+   this one has to win outright. */
+html body .woocommerce div.product form.cart button.wc-buy-now-btn.wc-buy-now-btn-single,
+html body.single-product div.product form.cart button.wc-buy-now-btn.wc-buy-now-btn-single {
+	margin-left: 10px !important;
 }
