@@ -92,7 +92,7 @@ add_action(
 	'wp_body_open',
 	function () {
 		$text = bloomstyle_setting( 'promo_text' );
-		if ( '' === $text ) {
+		if ( '' === $text || bloomstyle_setting( 'promo_hidden' ) ) {
 			return;
 		}
 		$url = bloomstyle_setting( 'promo_url' );

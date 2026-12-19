@@ -207,7 +207,7 @@ function bloomstyle_sanitize_settings( $input ) {
 	// The hidden 0 on the form makes an untick arrive as 0, not as missing.
 	$clean['snow_on']         = empty( $input['snow_on'] ) ? 0 : 1;
 	$clean['whatsapp_button'] = empty( $input['whatsapp_button'] ) ? 0 : 1;
-	$clean['snow_until']      = bloomstyle_clean_snow_until( isset( $input['snow_until'] ) ? $input['snow_until'] : '' );
+	$clean['snow_until']     = bloomstyle_clean_snow_until( isset( $input['snow_until'] ) ? $input['snow_until'] : '' );
 	$clean['business_hours']  = sanitize_textarea_field( isset( $input['business_hours'] ) ? $input['business_hours'] : '' );
 	foreach ( array( 'weight_included', 'weight_extra_fee' ) as $key ) {
 		$clean[ $key ] = max( 0, (float) ( isset( $input[ $key ] ) ? $input[ $key ] : 0 ) );
@@ -251,6 +251,14 @@ function bloomstyle_sanitize_settings( $input ) {
 		if ( ! array_key_exists( $key, $input ) && array_key_exists( $key, $stored ) ) {
 			$clean[ $key ] = $stored[ $key ];
 		}
+	}
+	// Announcement bar on or off. Stored as "hidden", so sites saved before
+	// this option keep the bar on; a form without the box keeps the stored
+	// choice. Set after the loop above, as the box is named promo_show.
+	if ( isset( $input['promo_show'] ) ) {
+		$clean['promo_hidden'] = empty( $input['promo_show'] ) ? 1 : 0;
+	} elseif ( array_key_exists( 'promo_hidden', $stored ) ) {
+		$clean['promo_hidden'] = (int) $stored['promo_hidden'];
 	}
 	return $clean;
 }
@@ -480,7 +488,11 @@ function bloomstyle_render_settings() {
 	echo '</td></tr></table>';
 
 	echo '<h2>' . esc_html__( 'Announcement bar', 'bloomstyle-store' ) . '</h2><table class="form-table" role="presentation">';
-	bloomstyle_field( 'promo_text', __( 'Message', 'bloomstyle-store' ), __( 'Shown above the header on every page. Leave empty to hide the bar.', 'bloomstyle-store' ) );
+	echo '<tr><th scope="row">' . esc_html__( 'Show', 'bloomstyle-store' ) . '</th><td>';
+	echo '<input type="hidden" name="bloomstyle_store_settings[promo_show]" value="0">';
+	echo '<label for="bloomstyle-promo_show"><input type="checkbox" id="bloomstyle-promo_show" name="bloomstyle_store_settings[promo_show]" value="1"' . checked( (int) bloomstyle_setting( 'promo_hidden' ), 0, false ) . '> ' . esc_html__( 'Show the announcement bar above the header', 'bloomstyle-store' ) . '</label>';
+	echo '<p class="description">' . esc_html__( 'Untick and save to hide it. The message and link below are kept for when you show it again.', 'bloomstyle-store' ) . '</p></td></tr>';
+	bloomstyle_field( 'promo_text', __( 'Message', 'bloomstyle-store' ), __( 'Shown above the header on every page.', 'bloomstyle-store' ) );
 	bloomstyle_field( 'promo_url', __( 'Link', 'bloomstyle-store' ), '', 'url' );
 	echo '</table>';
 
