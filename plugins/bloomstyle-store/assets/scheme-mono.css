@@ -1,0 +1,842 @@
+/*
+ * "Black and white" colour scheme. Loaded only when it is chosen under
+ * Bloom Style > Settings > Colour scheme, on top of the usual styles, so
+ * switching back restores the earlier look exactly.
+ *
+ * White pages, a black header and footer, light grey surfaces, square
+ * corners, Montserrat headings and Inter text. Photos do the talking.
+ */
+
+@font-face {
+	font-family: "Inter";
+	font-style: normal;
+	font-weight: 400 600;
+	font-display: swap;
+	src: url("fonts/inter.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Montserrat";
+	font-style: normal;
+	font-weight: 400 600;
+	font-display: swap;
+	src: url("fonts/montserrat.woff2") format("woff2");
+}
+
+:root {
+	--bs-black: #111111;
+	--bs-white: #ffffff;
+	--bs-grey-light: #f5f5f5;
+	--bs-grey: #777777;
+	--bs-grey-line: #e5e5e5;
+
+	--bs-primary: var(--bs-black);
+	--bs-primary-dark: #000000;
+	--bs-accent: var(--bs-grey-light);
+	--bs-accent-dark: var(--bs-black);
+	--bs-ink: var(--bs-black);
+	--bs-muted: #666666; /* #777 is too faint for small text on grey. */
+	--bs-line: var(--bs-grey-line);
+	--bs-soft: var(--bs-grey-light);
+	--bs-surface: var(--bs-grey-light);
+	--bs-cream: var(--bs-grey-light);
+	--bs-rose: var(--bs-grey-light);
+	--bs-radius: 0;
+
+	--bs-serif: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+	--bs-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Sinhala", "Noto Sans Tamil", Arial, sans-serif;
+
+	/* Astra's own colours: links, headings, text and backgrounds. */
+	--ast-global-color-0: #111111;
+	--ast-global-color-1: #000000;
+	--ast-global-color-2: #111111;
+	--ast-global-color-3: #333333;
+	--ast-global-color-4: #ffffff;
+	--ast-global-color-5: #ffffff;
+	--ast-global-color-6: #111111;
+	--ast-global-color-7: #e5e5e5;
+	--ast-global-color-8: #111111;
+}
+
+/* ---------- Type ---------- */
+
+body,
+button,
+input,
+select,
+textarea,
+.ast-button,
+.woocommerce a.button,
+.woocommerce button.button {
+	font-family: var(--bs-sans) !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.entry-title,
+.product_title,
+.woocommerce-loop-product__title,
+.site-title,
+.bs-section h2,
+.bs-hero h1,
+.bs-hero h2 {
+	font-family: var(--bs-serif) !important;
+	letter-spacing: -.01em;
+}
+
+h1,
+h2,
+h3,
+h4,
+.entry-title,
+.product_title {
+	color: var(--bs-black);
+	font-weight: 500;
+}
+
+a {
+	color: var(--bs-black);
+}
+
+/* ---------- Page ---------- */
+
+body,
+.ast-separate-container,
+.site-content,
+.ast-plain-container,
+.ast-page-builder-template {
+	background-color: var(--bs-white) !important;
+	color: var(--bs-black);
+}
+
+.ast-separate-container .ast-article-single,
+.ast-separate-container .ast-article-post,
+.ast-separate-container .ast-woocommerce-container,
+.ast-separate-container #primary,
+.ast-separate-container #secondary {
+	background-color: var(--bs-white) !important;
+}
+
+/* ---------- Header: black, white text ---------- */
+
+.bs-promo {
+	background: var(--bs-black);
+	color: var(--bs-white);
+	font-size: 13px;
+	letter-spacing: .02em;
+	border-bottom: 1px solid #2a2a2a;
+}
+
+.bs-promo a {
+	color: var(--bs-white);
+	text-decoration: underline;
+}
+
+.site-header,
+.ast-primary-header-bar,
+.main-header-bar,
+.ast-above-header-bar,
+.ast-below-header-bar,
+.ast-mobile-header-wrap .ast-primary-header-bar,
+.ast-header-break-point .main-header-bar {
+	background: var(--bs-black) !important;
+	border-color: #2a2a2a !important;
+}
+
+.ast-below-header-bar {
+	border-top: 1px solid #2a2a2a;
+	border-bottom: 0 !important;
+}
+
+.site-header .main-header-menu > .menu-item > .menu-link,
+.site-header .main-header-menu > .menu-item > .ast-menu-toggle,
+.ast-below-header-bar .main-header-menu > .menu-item > .menu-link,
+.ast-below-header-bar .main-header-menu > .menu-item > .ast-menu-toggle {
+	color: var(--bs-white) !important;
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+}
+
+.site-header .main-header-menu > .menu-item:hover > .menu-link,
+.site-header .main-header-menu > .current-menu-item > .menu-link,
+.site-header .main-header-menu > .current-menu-ancestor > .menu-link {
+	color: var(--bs-white) !important;
+	text-decoration: underline;
+	text-underline-offset: 6px;
+	text-decoration-thickness: 1px;
+}
+
+/* Drop-down menus: white panels with black text. */
+.site-header .main-header-menu .sub-menu {
+	background: var(--bs-white) !important;
+	border: 1px solid var(--bs-grey-line) !important;
+	border-top: 0 !important;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+}
+
+.site-header .main-header-menu .sub-menu .menu-link {
+	color: var(--bs-black) !important;
+	font-size: 14px;
+	text-transform: none;
+	letter-spacing: 0;
+}
+
+.site-header .main-header-menu .sub-menu .menu-link:hover {
+	background: var(--bs-grey-light) !important;
+}
+
+/* Icons, account and cart links in the header. */
+.site-header a,
+.site-header .ast-header-account-wrap,
+.site-header .ast-site-header-cart,
+.site-header .ast-cart-menu-wrap,
+.site-header .ast-icon,
+.site-header .ahfb-svg-iconset,
+.site-header .menu-toggle,
+.site-header .ast-mobile-menu-trigger-minimal {
+	color: var(--bs-white) !important;
+}
+
+.site-header .ast-header-account-wrap svg path,
+.site-header .ast-header-account-wrap svg circle {
+	fill: var(--bs-white) !important;
+}
+
+/* Cart: white outline box with the count inside. */
+.site-header .ast-site-header-cart .ast-cart-menu-wrap,
+.site-header .ast-menu-cart-outline .ast-cart-menu-wrap,
+.site-header .ast-site-header-cart .ast-cart-menu-wrap .count,
+.site-header .ast-site-header-cart .ast-cart-menu-wrap .count::after {
+	border-color: var(--bs-white) !important;
+	color: var(--bs-white) !important;
+}
+
+.site-header .ast-site-header-cart .ast-cart-menu-wrap .count {
+	background: transparent !important;
+}
+
+.site-header .menu-toggle {
+	background: transparent !important;
+}
+
+/* Search in the header: white field, black button. */
+.site-header .bs-search {
+	border: 1px solid #3a3a3a;
+	border-radius: 0;
+	background: var(--bs-white);
+}
+
+.site-header .bs-search input {
+	background: var(--bs-white);
+	color: var(--bs-black);
+}
+
+.site-header .bs-search button {
+	background: var(--bs-white) !important;
+	color: var(--bs-black) !important;
+	border: 0 !important;
+}
+
+/* Mobile menu panel */
+.ast-mobile-popup-drawer .ast-mobile-popup-inner,
+.ast-mobile-header-content,
+.ast-mobile-popup-content {
+	background: var(--bs-white) !important;
+}
+
+.ast-mobile-popup-drawer .main-header-menu .menu-link,
+.ast-mobile-header-content .main-header-menu .menu-link,
+.ast-mobile-popup-drawer .menu-toggle-close,
+.ast-mobile-popup-drawer .ast-menu-toggle {
+	color: var(--bs-black) !important;
+	text-transform: none;
+}
+
+.ast-mobile-popup-drawer .main-header-menu .menu-item {
+	border-color: var(--bs-grey-line) !important;
+}
+
+/* ---------- Buttons: solid black, square ---------- */
+
+.woocommerce a.button,
+.woocommerce button.button,
+.woocommerce input.button,
+.woocommerce #respond input#submit,
+.woocommerce a.button.alt,
+.woocommerce button.button.alt,
+.woocommerce-page #place_order,
+.woocommerce .wc-proceed-to-checkout a.checkout-button,
+.ast-button,
+.bs-track-form button,
+.wp-block-button__link,
+body input[type="submit"],
+body button[type="submit"]:not(.bs-search button),
+.bs-button,
+.bs-search button,
+.bs-slider__arrow,
+.bs-newsletter__form button,
+.bs-tile:not(.has-image):nth-child(2) .bs-button {
+	border: 1px solid var(--bs-black) !important;
+	border-radius: 0 !important;
+	background-color: var(--bs-black) !important;
+	color: var(--bs-white) !important;
+	font-weight: 500 !important;
+	letter-spacing: .04em;
+	text-decoration: none !important;
+	text-transform: uppercase;
+	transition: background-color .2s ease, color .2s ease;
+}
+
+.woocommerce a.button:hover,
+.woocommerce button.button:hover,
+.woocommerce input.button:hover,
+.woocommerce a.button.alt:hover,
+.woocommerce button.button.alt:hover,
+.woocommerce-page #place_order:hover,
+.woocommerce .wc-proceed-to-checkout a.checkout-button:hover,
+.ast-button:hover,
+body input[type="submit"]:hover,
+body button[type="submit"]:not(.bs-search button):hover,
+.bs-button:hover,
+.bs-button:focus,
+.bs-slider__arrow:hover,
+.bs-slider__arrow:focus,
+.bs-newsletter__form button:hover,
+.bs-newsletter__form button:focus {
+	background-color: #333333 !important;
+	border-color: #333333 !important;
+	color: var(--bs-white) !important;
+}
+
+/* Buy Now: outlined, so Add to cart stays the main action. */
+.woocommerce div.product form.cart button.wc-buy-now-btn.wc-buy-now-btn-single {
+	background-color: var(--bs-white) !important;
+	color: var(--bs-black) !important;
+}
+
+.woocommerce div.product form.cart button.wc-buy-now-btn.wc-buy-now-btn-single:hover {
+	background-color: var(--bs-black) !important;
+	color: var(--bs-white) !important;
+}
+
+/* Buttons on photos: white with black text. */
+.bs-hero.has-image .bs-button,
+.bs-offers__panel .bs-button,
+.bs-tile.has-image .bs-button,
+.bs-tile:not(.has-image):first-child .bs-button {
+	border-color: var(--bs-white) !important;
+	background: var(--bs-white) !important;
+	color: var(--bs-black) !important;
+}
+
+.bs-hero.has-image .bs-button:hover,
+.bs-tile.has-image .bs-button:hover {
+	background: transparent !important;
+	color: var(--bs-white) !important;
+}
+
+/* Fields */
+.woocommerce form .form-row input.input-text,
+.woocommerce form .form-row textarea,
+.woocommerce form .form-row select,
+.select2-container--default .select2-selection--single,
+body input[type="text"],
+body input[type="email"],
+body input[type="tel"],
+body input[type="password"],
+body input[type="search"],
+body input[type="number"],
+body textarea,
+body select {
+	border-color: #cccccc !important;
+	border-radius: 0 !important;
+}
+
+body input:focus,
+body textarea:focus,
+body select:focus {
+	border-color: var(--bs-black) !important;
+	outline: none;
+	box-shadow: 0 0 0 1px var(--bs-black);
+}
+
+/* ---------- Home page sections ---------- */
+
+.bs-section {
+	padding-block: 56px;
+}
+
+/* Titles on the left, a quiet "See all" link on the right. */
+.bs-section h2,
+.bs-section__title {
+	color: var(--bs-black) !important;
+	font-size: clamp(22px, 2.4vw, 30px) !important;
+	font-weight: 500 !important;
+	text-align: left;
+}
+
+.bs-section__more,
+.bs-section a.bs-more,
+.bs-section__head a {
+	color: var(--bs-black) !important;
+	font-size: 14px;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.bs-section--soft,
+.bs-benefits {
+	background: var(--bs-grey-light);
+}
+
+/* Hero */
+.bs-slider {
+	background: var(--bs-grey-light);
+}
+
+.bs-hero:not(.has-image) {
+	background: var(--bs-grey-light);
+}
+
+.bs-hero:not(.has-image)::before,
+.bs-tile:not(.has-image)::before {
+	opacity: 0 !important; /* No flower pattern. */
+}
+
+.bs-hero:not(.has-image) h1,
+.bs-hero:not(.has-image) h2,
+.bs-hero:not(.has-image) p,
+.bs-hero:not(.has-image) .bs-hero__link {
+	color: var(--bs-black);
+}
+
+.bs-hero h1,
+.bs-hero h2 {
+	font-weight: 500 !important;
+}
+
+.bs-hero.has-image p {
+	color: var(--bs-white);
+}
+
+.bs-hero.has-image::after,
+.bs-slider .bs-hero.has-image::after {
+	background: linear-gradient(90deg, rgba(0, 0, 0, .45), transparent 70%);
+}
+
+.bs-slider__arrow {
+	border-radius: 0 !important;
+}
+
+.bs-slider__dot::before {
+	background: var(--bs-white);
+	box-shadow: 0 0 0 1px var(--bs-black);
+}
+
+.bs-slider__dot[aria-current="true"]::before {
+	background: var(--bs-black);
+	box-shadow: 0 0 0 2px var(--bs-white);
+}
+
+/* Category tiles */
+.bs-cats img {
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: var(--bs-grey-light);
+}
+
+.bs-cats span,
+.bs-cats strong {
+	color: var(--bs-black);
+	font-family: var(--bs-serif);
+	font-weight: 500;
+}
+
+.bs-cats a,
+.bs-cats h3 {
+	color: var(--bs-black);
+}
+
+/* Promotion tiles and the offers panel */
+.bs-tile,
+.bs-tile:not(.has-image),
+.bs-tile:not(.has-image):nth-child(2),
+.bs-offers__panel {
+	border-radius: 0 !important;
+	background: var(--bs-grey-light);
+	color: var(--bs-black);
+}
+
+.bs-tile:not(.has-image) h2,
+.bs-tile:not(.has-image) p,
+.bs-offers__panel h2,
+.bs-offers__panel p {
+	color: var(--bs-black) !important;
+}
+
+.bs-offers__panel {
+	background: var(--bs-black);
+}
+
+.bs-offers__panel h2,
+.bs-offers__panel p {
+	color: var(--bs-white) !important;
+}
+
+/* How it works */
+.bs-steps li::before {
+	border-radius: 0;
+	background: var(--bs-black) !important;
+	color: var(--bs-white) !important;
+}
+
+/* Newsletter: black band */
+.bs-newsletter {
+	border-radius: 0;
+	background: var(--bs-black);
+	color: var(--bs-white);
+}
+
+.bs-newsletter h2,
+.bs-newsletter p,
+.bs-newsletter__message {
+	color: var(--bs-white) !important;
+}
+
+.bs-newsletter__form input {
+	border-color: var(--bs-white) !important;
+	background: var(--bs-white);
+	color: var(--bs-black);
+}
+
+.bs-newsletter__form button {
+	border-color: var(--bs-white) !important;
+	background: var(--bs-white) !important;
+	color: var(--bs-black) !important;
+}
+
+.bs-newsletter__form button:hover,
+.bs-newsletter__form button:focus {
+	background: var(--bs-grey-line) !important;
+	color: var(--bs-black) !important;
+}
+
+/* ---------- Product cards: photo first, no boxes ---------- */
+
+.woocommerce ul.products li.product,
+.woocommerce-page ul.products li.product {
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+}
+
+/* Every photo in the same square, shown whole on light grey. */
+.woocommerce ul.products li.product .astra-shop-thumbnail-wrap,
+.woocommerce ul.products li.product a.woocommerce-LoopProduct-link > img,
+.woocommerce ul.products li.product .astra-shop-thumbnail-wrap img {
+	border-radius: 0 !important;
+}
+
+.woocommerce ul.products li.product a img,
+.woocommerce-page ul.products li.product a img {
+	width: 100% !important;
+	aspect-ratio: 1 / 1;
+	object-fit: contain;
+	background: var(--bs-grey-light);
+	transition: opacity .25s ease;
+}
+
+.woocommerce ul.products li.product a:hover img {
+	opacity: .9;
+}
+
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+	color: var(--bs-black) !important;
+	font-family: var(--bs-sans) !important;
+	font-size: 14px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0;
+}
+
+.woocommerce ul.products li.product .price,
+.woocommerce div.product p.price,
+.woocommerce div.product span.price {
+	color: var(--bs-black) !important;
+	font-weight: 500;
+}
+
+.woocommerce ul.products li.product .price {
+	font-size: 14px !important;
+}
+
+.woocommerce ul.products li.product .price del,
+.woocommerce div.product p.price del,
+.woocommerce div.product span.price del {
+	color: var(--bs-grey) !important;
+	opacity: 1;
+	font-weight: 400;
+}
+
+.woocommerce ul.products li.product .price ins,
+.woocommerce div.product p.price ins {
+	text-decoration: none;
+}
+
+.woocommerce .ast-woo-product-category,
+.woocommerce ul.products li.product .ast-woo-product-category {
+	color: var(--bs-grey) !important;
+	font-size: 12px;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+}
+
+/* Sale label: small and quiet. */
+.woocommerce .ast-on-card-button.ast-onsale-card,
+.woocommerce span.onsale {
+	min-width: 0 !important;
+	min-height: 0 !important;
+	padding: 4px 8px !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: var(--bs-black) !important;
+	color: var(--bs-white) !important;
+	font-size: 11px !important;
+	font-weight: 500 !important;
+	line-height: 1.4 !important;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+
+/* Chips: material, sizes, free delivery */
+.bs-chip {
+	border-radius: 0 !important;
+	background: var(--bs-grey-light);
+	color: var(--bs-black);
+}
+
+/* Stars */
+.bs-stars,
+.bs-rate__stars input:checked ~ label,
+.bs-rate__stars label:hover,
+.bs-rate__stars label:hover ~ label {
+	color: var(--bs-black);
+}
+
+.bs-stars__off,
+.bs-rate__stars label {
+	color: #d0d0d0;
+}
+
+/* ---------- Product page ---------- */
+
+.woocommerce div.product .product_title {
+	font-size: clamp(22px, 2.6vw, 30px);
+	font-weight: 500;
+}
+
+.woocommerce div.product p.price,
+.woocommerce div.product span.price {
+	font-size: 22px !important;
+}
+
+.woocommerce div.product div.images img,
+.woocommerce div.product .woocommerce-product-gallery__image img {
+	border-radius: 0 !important;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li {
+	border-radius: 0 !important;
+	background: transparent !important;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active {
+	border-bottom-color: var(--bs-black) !important;
+}
+
+.woocommerce div.product .woocommerce-tabs ul.tabs li a {
+	color: var(--bs-black) !important;
+}
+
+/* Delivery and payment box under Add to cart */
+.bs-buyinfo {
+	border-color: var(--bs-grey-line) !important;
+	border-radius: 0 !important;
+	background: var(--bs-grey-light) !important;
+}
+
+.bs-buyinfo__row {
+	border-color: var(--bs-grey-line) !important;
+}
+
+/* WhatsApp keeps its green: customers know it. */
+.bs-wa-ask--page {
+	border-radius: 0 !important;
+}
+
+/* Share links */
+.bs-share a {
+	border-radius: 0;
+	background: var(--bs-grey-light);
+	color: var(--bs-black);
+}
+
+.bs-share a:hover,
+.bs-share a:focus {
+	background: var(--bs-black) !important;
+	color: var(--bs-white) !important;
+}
+
+/* ---------- Shop filters and messages ---------- */
+
+.woocommerce-js .widget_price_filter .ui-slider .ui-slider-handle,
+.woocommerce-js .widget_price_filter .ui-slider .ui-slider-range {
+	background-color: var(--bs-black);
+}
+
+.woocommerce-message,
+.woocommerce-info {
+	border-top-color: var(--bs-black) !important;
+}
+
+.woocommerce-message::before,
+.woocommerce-info::before {
+	color: var(--bs-black) !important;
+}
+
+/* Order tracking steps */
+.bs-track__steps li.is-done::before,
+.bs-track__steps li.is-current::before {
+	border-color: var(--bs-black);
+	background: var(--bs-black);
+}
+
+.bs-track__steps li.is-done::after {
+	background: var(--bs-black);
+}
+
+/* ---------- Footer: black ---------- */
+
+.bs-footer,
+.site-footer,
+.site-primary-footer-wrap,
+.site-below-footer-wrap {
+	background: var(--bs-black) !important;
+	color: #cccccc;
+}
+
+.bs-footer h2 {
+	color: var(--bs-white) !important;
+	font-size: 13px !important;
+	font-weight: 600 !important;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+}
+
+.bs-footer a,
+.bs-footer dt,
+.bs-footer__social a,
+.site-footer a {
+	color: #cccccc !important;
+}
+
+.bs-footer a:hover,
+.bs-footer a:focus,
+.site-footer a:hover {
+	color: var(--bs-white) !important;
+}
+
+.bs-footer__base,
+.site-below-footer-wrap {
+	border-top-color: #2a2a2a !important;
+	color: #999999 !important;
+}
+
+#ast-scroll-top {
+	border-radius: 0;
+	background-color: var(--bs-black);
+	color: var(--bs-white);
+}
+
+.bs-about-page h2 em {
+	color: var(--bs-black);
+}
+
+/* ---------- Product grid: 4 on a computer, 3 on a tablet, 2 on a phone ---------- */
+
+.woocommerce ul.products:not(.elementor-grid),
+.woocommerce-page ul.products:not(.elementor-grid) {
+	display: grid !important;
+	grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+	column-gap: 24px !important;
+	row-gap: 40px !important;
+}
+
+@media (max-width: 1100px) {
+	.woocommerce ul.products:not(.elementor-grid),
+	.woocommerce-page ul.products:not(.elementor-grid) {
+		grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+	}
+}
+
+@media (max-width: 767px) {
+	.woocommerce ul.products:not(.elementor-grid),
+	.woocommerce-page ul.products:not(.elementor-grid) {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		column-gap: 12px !important;
+		row-gap: 28px !important;
+	}
+}
+
+.woocommerce ul.products li.product,
+.woocommerce-page ul.products li.product {
+	width: auto !important;
+	margin: 0 !important;
+	float: none !important;
+}
+
+/* Stock line in grey, not green. */
+.woocommerce div.product .stock,
+.woocommerce div.product p.stock.in-stock,
+.ast-stock-detail .stock {
+	color: var(--bs-grey) !important;
+}
+
+.woocommerce div.product .stock.out-of-stock {
+	color: var(--bs-black) !important;
+	font-weight: 600;
+}
+
+/* Tick boxes and radio buttons in black, not the browser's blue. */
+body input[type="radio"],
+body input[type="checkbox"] {
+	accent-color: var(--bs-black);
+}
+
+/* The offers block keeps 3 items beside its panel. */
+@media (min-width: 768px) {
+	.woocommerce .bs-offers ul.products:not(.elementor-grid),
+	.bs-offers ul.products:not(.elementor-grid) {
+		grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+	}
+}
+
+/* Subscribe: white button on the black band. */
+body .bs-newsletter .bs-newsletter__form button,
+body .bs-newsletter .bs-newsletter__form button[type="submit"] {
+	border-color: var(--bs-white) !important;
+	background-color: var(--bs-white) !important;
+	color: var(--bs-black) !important;
+}
+
+body .bs-newsletter .bs-newsletter__form button:hover,
+body .bs-newsletter .bs-newsletter__form button:focus {
+	background-color: var(--bs-grey-line) !important;
+	color: var(--bs-black) !important;
+}

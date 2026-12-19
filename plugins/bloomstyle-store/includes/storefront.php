@@ -34,11 +34,34 @@ add_action(
 add_action(
 	'wp_head',
 	function () {
+		// The black and white look sets every page in Inter and Montserrat instead.
+		if ( 'mono' === bloomstyle_colour_scheme() ) {
+			foreach ( array( 'inter', 'montserrat' ) as $font ) {
+				echo '<link rel="preload" href="' . esc_url( BLOOMSTYLE_STORE_URL . 'assets/fonts/' . $font . '.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+			}
+			return;
+		}
 		if ( is_front_page() ) {
 			echo '<link rel="preload" href="' . esc_url( BLOOMSTYLE_STORE_URL . 'assets/fonts/dm-serif-display.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 		}
 	},
 	1
+);
+
+// The black and white look has a black header, so it shows a white version of
+// the logo. The logo chosen under Appearance > Customize is left as it is.
+add_filter(
+	'get_custom_logo',
+	function ( $html ) {
+		if ( '' === $html || is_admin() || 'mono' !== bloomstyle_colour_scheme() ) {
+			return $html;
+		}
+		$html = preg_replace( '/\s(srcset|sizes)="[^"]*"/', '', $html );
+		$html = preg_replace( '/\ssrc="[^"]*"/', ' src="' . esc_url( BLOOMSTYLE_STORE_URL . 'assets/logo-white.png' ) . '"', $html );
+		$html = preg_replace( '/\swidth="\d+"/', ' width="640"', $html );
+		return preg_replace( '/\sheight="\d+"/', ' height="530"', $html );
+	},
+	20
 );
 
 /**

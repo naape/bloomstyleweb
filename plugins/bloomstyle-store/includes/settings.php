@@ -98,6 +98,10 @@ function bloomstyle_colour_schemes() {
 			'label'    => __( 'Ivory, burgundy, blush and champagne gold', 'bloomstyle-store' ),
 			'swatches' => array( '#faf7f2', '#7a1f3d', '#f3dcdc', '#c6a15b', '#2e2e2e' ),
 		),
+		'mono'  => array(
+			'label'    => __( 'Black and white (modern)', 'bloomstyle-store' ),
+			'swatches' => array( '#ffffff', '#f5f5f5', '#e5e5e5', '#777777', '#111111' ),
+		),
 	);
 }
 
@@ -110,6 +114,23 @@ function bloomstyle_colour_scheme() {
 	$scheme = (string) bloomstyle_setting( 'colour_scheme' );
 	return array_key_exists( $scheme, bloomstyle_colour_schemes() ) ? $scheme : 'pink';
 }
+
+// The black and white look launched in 1.64.0: switch to it once, so it is on
+// as soon as the update is deployed. Choosing another scheme in Settings
+// afterwards sticks, as this only ever runs once.
+add_action(
+	'init',
+	function () {
+		if ( get_option( 'bloomstyle_mono_launched' ) ) {
+			return;
+		}
+		$settings                  = (array) get_option( 'bloomstyle_store_settings', array() );
+		$settings['colour_scheme'] = 'mono';
+		update_option( 'bloomstyle_store_settings', $settings );
+		update_option( 'bloomstyle_mono_launched', 1 );
+	},
+	1
+);
 
 /**
  * One setting value.
