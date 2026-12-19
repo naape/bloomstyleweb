@@ -64,6 +64,28 @@ add_filter(
 	20
 );
 
+// The black and white look also has its own browser tab icon: the white
+// hanger on black. The Site Icon chosen in the Customizer is left as it is.
+add_filter(
+	'get_site_icon_url',
+	function ( $url, $size ) {
+		if ( is_admin() || 'mono' !== bloomstyle_colour_scheme() ) {
+			return $url;
+		}
+		$have = array( 32, 180, 192, 270, 512 );
+		$pick = 512;
+		foreach ( $have as $s ) {
+			if ( $s >= (int) $size ) {
+				$pick = $s;
+				break;
+			}
+		}
+		return BLOOMSTYLE_STORE_URL . 'assets/icon/icon-' . $pick . '.png';
+	},
+	20,
+	2
+);
+
 /**
  * Stroke icon used in the storefront.
  *
