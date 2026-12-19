@@ -1176,3 +1176,51 @@ body textarea:not(:focus) {
 .xoo-wsc-container img[src*="side-cart-woocommerce"] {
 	filter: grayscale(1);
 }
+
+/* ---------- Menu hover: clearly visible (1.66.0) ---------- */
+
+/* While the pointer is on the menu, the other items dim and the one under
+   it stays white with a thicker underline. */
+.site-header .main-header-menu > .menu-item > .menu-link {
+	transition: color .2s ease, text-decoration-color .2s ease;
+	text-decoration: underline;
+	text-decoration-color: transparent;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 8px;
+}
+
+.site-header .main-header-menu:hover > .menu-item > .menu-link,
+.site-header .main-header-menu:hover > .menu-item > .ast-menu-toggle {
+	color: #9a9a9a !important;
+}
+
+.site-header .main-header-menu > .menu-item:hover > .menu-link,
+.site-header .main-header-menu > .menu-item:hover > .ast-menu-toggle,
+.site-header .main-header-menu > .menu-item:focus-within > .menu-link,
+.site-header .main-header-menu > .menu-item > .menu-link:focus-visible {
+	color: var(--bs-white) !important;
+	text-decoration-color: var(--bs-white) !important;
+}
+
+/* The page you are on keeps a thin underline. */
+.site-header .main-header-menu > .current-menu-item > .menu-link,
+.site-header .main-header-menu > .current-menu-ancestor > .menu-link {
+	text-decoration-color: var(--bs-white);
+	text-decoration-thickness: 1px;
+}
+
+.site-header .main-header-menu > .current-menu-item:hover > .menu-link,
+.site-header .main-header-menu > .current-menu-ancestor:hover > .menu-link {
+	text-decoration-thickness: 2px;
+}
+
+/* Drop-down items: solid black on hover. */
+.site-header .main-header-menu .sub-menu .menu-item > .menu-link {
+	transition: background-color .15s ease, color .15s ease;
+}
+
+.site-header .main-header-menu .sub-menu .menu-item:hover > .menu-link,
+.site-header .main-header-menu .sub-menu .menu-item > .menu-link:focus-visible {
+	background: var(--bs-black) !important;
+	color: var(--bs-white) !important;
+}
