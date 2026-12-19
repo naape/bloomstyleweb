@@ -466,7 +466,11 @@ function bloomstyle_render_settings() {
 	echo '<tr><th scope="row">' . esc_html__( 'Snow', 'bloomstyle-store' ) . '</th><td>';
 	echo '<input type="hidden" name="bloomstyle_store_settings[snow_on]" value="0">';
 	echo '<label for="bloomstyle-snow_on"><input type="checkbox" id="bloomstyle-snow_on" name="bloomstyle_store_settings[snow_on]" value="1"' . checked( (int) bloomstyle_setting( 'snow_on' ), 1, false ) . '> ' . esc_html__( 'Show falling snow on the website', 'bloomstyle-store' ) . '</label>';
-	echo '<p class="description">' . esc_html__( 'Untick and save to stop it at once. It never covers buttons, and it is left out of the cart and checkout.', 'bloomstyle-store' ) . '</p></td></tr>';
+	echo '<p class="description">' . esc_html__( 'Untick and save to stop it at once. It never covers buttons, and it is left out of the cart and checkout.', 'bloomstyle-store' );
+	if ( 'mono' === bloomstyle_colour_scheme() ) {
+		echo ' <strong>' . esc_html__( 'The black and white colour scheme never shows snow, so this has no effect while it is chosen.', 'bloomstyle-store' ) . '</strong>';
+	}
+	echo '</p></td></tr>';
 	echo '<tr><th scope="row"><label for="bloomstyle-snow_until">' . esc_html__( 'Last day', 'bloomstyle-store' ) . '</label></th><td>';
 	echo '<input type="date" id="bloomstyle-snow_until" name="bloomstyle_store_settings[snow_until]" value="' . esc_attr( bloomstyle_setting( 'snow_until' ) ) . '">';
 	echo '<p class="description">' . esc_html__( 'Optional. The snow stops by itself after this day. Leave empty to keep it until you untick the box.', 'bloomstyle-store' ) . '</p>';

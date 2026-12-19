@@ -18,7 +18,8 @@ defined( 'ABSPATH' ) || exit;
  * @return bool
  */
 function bloomstyle_snow_active() {
-	if ( ! bloomstyle_setting( 'snow_on' ) ) {
+	// The black and white look keeps the page plain: no snow.
+	if ( ! bloomstyle_setting( 'snow_on' ) || 'mono' === bloomstyle_colour_scheme() ) {
 		return false;
 	}
 	$until = (string) bloomstyle_setting( 'snow_until' );

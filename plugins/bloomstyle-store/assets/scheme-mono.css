@@ -10,7 +10,7 @@
 @font-face {
 	font-family: "Inter";
 	font-style: normal;
-	font-weight: 400 600;
+	font-weight: 400 700;
 	font-display: swap;
 	src: url("fonts/inter.woff2") format("woff2");
 }
@@ -18,7 +18,7 @@
 @font-face {
 	font-family: "Montserrat";
 	font-style: normal;
-	font-weight: 400 600;
+	font-weight: 400 700;
 	font-display: swap;
 	src: url("fonts/montserrat.woff2") format("woff2");
 }
@@ -27,7 +27,7 @@
 	--bs-black: #111111;
 	--bs-white: #ffffff;
 	--bs-grey-light: #f5f5f5;
-	--bs-grey: #777777;
+	--bs-grey: #767676; /* #777 is just under 4.5:1 on white; this passes and looks the same. */
 	--bs-grey-line: #e5e5e5;
 
 	--bs-primary: var(--bs-black);
@@ -35,7 +35,7 @@
 	--bs-accent: var(--bs-grey-light);
 	--bs-accent-dark: var(--bs-black);
 	--bs-ink: var(--bs-black);
-	--bs-muted: #666666; /* #777 is too faint for small text on grey. */
+	--bs-muted: var(--bs-grey);
 	--bs-line: var(--bs-grey-line);
 	--bs-soft: var(--bs-grey-light);
 	--bs-surface: var(--bs-grey-light);
@@ -227,7 +227,7 @@ body,
 
 /* Search in the header: white field, black button. */
 .site-header .bs-search {
-	border: 1px solid #3a3a3a;
+	border: 0;
 	border-radius: 0;
 	background: var(--bs-white);
 }
@@ -755,7 +755,7 @@ body select:focus {
 .bs-footer__base,
 .site-below-footer-wrap {
 	border-top-color: #2a2a2a !important;
-	color: #999999 !important;
+	color: #cccccc !important;
 }
 
 #ast-scroll-top {
@@ -839,4 +839,340 @@ body .bs-newsletter .bs-newsletter__form button:hover,
 body .bs-newsletter .bs-newsletter__form button:focus {
 	background-color: var(--bs-grey-line) !important;
 	color: var(--bs-black) !important;
+}
+
+/* =====================================================================
+   Audit fixes (1.65.0)
+   ===================================================================== */
+
+/* ---------- Product cards: one quiet button, lined up at the bottom ---------- */
+
+/* Buy Now stays on the product page only. */
+.woocommerce ul.products li.product .wc-buy-now-btn-archive {
+	display: none !important;
+}
+
+.woocommerce ul.products li.product,
+.woocommerce-page ul.products li.product {
+	display: flex !important;
+	flex-direction: column;
+}
+
+.woocommerce ul.products li.product .astra-shop-summary-wrap {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	align-items: flex-start;
+}
+
+.woocommerce ul.products li.product .astra-shop-summary-wrap > a.button,
+.woocommerce ul.products li.product .astra-shop-summary-wrap > .added_to_cart {
+	margin-top: auto !important;
+}
+
+/* Outlined: the photo leads, the button follows. */
+html body .woocommerce ul.products li.product .astra-shop-summary-wrap a.button,
+html body.woocommerce ul.products li.product .astra-shop-summary-wrap a.button {
+	padding: 10px 16px !important;
+	border: 1px solid var(--bs-black) !important;
+	background-color: transparent !important;
+	color: var(--bs-black) !important;
+	font-size: 12px !important;
+}
+
+html body .woocommerce ul.products li.product .astra-shop-summary-wrap a.button:hover,
+html body .woocommerce ul.products li.product .astra-shop-summary-wrap a.button:focus {
+	background-color: var(--bs-black) !important;
+	color: var(--bs-white) !important;
+}
+
+@media (max-width: 767px) {
+	html body .woocommerce ul.products li.product .astra-shop-summary-wrap a.button {
+		width: 100%;
+		text-align: center;
+	}
+}
+
+/* Sale label: flat. */
+.woocommerce .ast-on-card-button.ast-onsale-card,
+.woocommerce span.onsale {
+	box-shadow: none !important;
+}
+
+/* Sold out: a small label like "Sale", not a box across the photo. */
+.woocommerce ul.products li.product .ast-shop-product-out-of-stock {
+	top: auto !important;
+	right: auto !important;
+	bottom: 12px !important;
+	left: 12px !important;
+	width: auto !important;
+	padding: 4px 8px !important;
+	transform: none !important;
+	border: 0 !important;
+	border-radius: 0 !important;
+	background: var(--bs-white) !important;
+	color: var(--bs-black) !important;
+	font-size: 11px !important;
+	font-weight: 600 !important;
+	line-height: 1.4 !important;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	box-shadow: 0 0 0 1px var(--bs-black);
+}
+
+/* ---------- Page numbers ---------- */
+
+.woocommerce nav.woocommerce-pagination ul,
+.woocommerce nav.woocommerce-pagination ul li {
+	border-color: var(--bs-grey-line) !important;
+}
+
+.woocommerce nav.woocommerce-pagination ul li a,
+.woocommerce nav.woocommerce-pagination ul li span {
+	border-radius: 0 !important;
+	color: var(--bs-black) !important;
+}
+
+.woocommerce nav.woocommerce-pagination ul li span.current,
+.woocommerce nav.woocommerce-pagination ul li a:hover,
+.woocommerce nav.woocommerce-pagination ul li a:focus {
+	border-color: var(--bs-black) !important;
+	background: var(--bs-black) !important;
+	color: var(--bs-white) !important;
+}
+
+/* ---------- Home page promo tiles: matching buttons ---------- */
+
+html body .bs-tile:not(.has-image) .bs-button,
+html body .bs-tile:not(.has-image):first-child .bs-button,
+html body .bs-tile:not(.has-image):nth-child(2) .bs-button {
+	border-color: var(--bs-black) !important;
+	background: var(--bs-black) !important;
+	color: var(--bs-white) !important;
+}
+
+html body .bs-tile:not(.has-image) .bs-button:hover,
+html body .bs-tile:not(.has-image) .bs-button:focus {
+	background: #333333 !important;
+	color: var(--bs-white) !important;
+}
+
+/* ---------- Even spacing between home page sections ---------- */
+
+.bs-section {
+	padding-block: 32px !important;
+}
+
+.bs-section .woocommerce ul.products,
+.bs-section ul.products {
+	margin-bottom: 0 !important;
+}
+
+@media (max-width: 767px) {
+	.bs-section {
+		padding-block: 20px !important;
+	}
+}
+
+/* ---------- WhatsApp: black outline, green icon ---------- */
+
+.bs-wa-ask--page {
+	border-color: var(--bs-black) !important;
+	color: var(--bs-black) !important;
+}
+
+.bs-wa-ask--page svg {
+	color: #128c4b;
+}
+
+.bs-wa-ask--page:hover,
+.bs-wa-ask--page:focus {
+	background: var(--bs-black) !important;
+	color: var(--bs-white) !important;
+}
+
+.bs-wa-ask--page:hover svg,
+.bs-wa-ask--page:focus svg {
+	color: var(--bs-white);
+}
+
+/* ---------- Icons: #111, never pure black ---------- */
+
+.bs-buyinfo__row svg:not([fill]),
+.bs-footer .bs-paylogo svg:not([fill]) {
+	fill: var(--bs-black);
+}
+
+/* ---------- Footer payment chips ---------- */
+
+.bs-footer .bs-paylogo {
+	border: 0 !important;
+	border-radius: 0 !important;
+	color: var(--bs-black) !important;
+}
+
+.bs-footer .bs-paylogo__text {
+	color: var(--bs-black) !important;
+}
+
+/* ---------- Slide-out cart (Side Cart plugin) ---------- */
+
+.xoo-wsc-basket {
+	border-radius: 0 !important;
+	background-color: var(--bs-black) !important;
+	color: var(--bs-white) !important;
+	box-shadow: 0 2px 10px rgba(0, 0, 0, .15) !important;
+}
+
+.xoo-wsc-basket .xoo-wsc-bki,
+.xoo-wsc-basket svg {
+	color: var(--bs-white) !important;
+	fill: currentColor;
+}
+
+.xoo-wsc-items-count,
+.xoo-wsch-items-count,
+.xoo-wsc-sc-count {
+	border: 1px solid var(--bs-black);
+	background-color: var(--bs-white) !important;
+	color: var(--bs-black) !important;
+}
+
+.xoo-wsc-header {
+	border-bottom: 1px solid var(--bs-grey-line) !important;
+	color: var(--bs-black) !important;
+}
+
+.xoo-wsch-text {
+	color: var(--bs-black) !important;
+	font-family: var(--bs-serif) !important;
+	font-weight: 500 !important;
+}
+
+.xoo-wsc-body {
+	background-color: var(--bs-white) !important;
+}
+
+.xoo-wsc-products:not(.xoo-wsc-pattern-card) .xoo-wsc-product {
+	margin: 0 !important;
+	border-bottom: 1px solid var(--bs-grey-line) !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+
+.xoo-wsc-product,
+.xoo-wsc-products:not(.xoo-wsc-pattern-card),
+.xoo-wsc-products:not(.xoo-wsc-pattern-card) span.amount,
+.xoo-wsc-products:not(.xoo-wsc-pattern-card) a,
+.xoo-wsc-footer,
+.xoo-wsc-sm-front,
+.xoo-wsc-sm-front a,
+.xoo-wsc-sm-back,
+.xoo-wsc-sm-back a,
+.xoo-wsc-sc-bki {
+	color: var(--bs-black) !important;
+}
+
+.xoo-wsc-footer {
+	box-shadow: 0 -1px 0 var(--bs-grey-line) !important;
+}
+
+input[type="number"].xoo-wsc-qty,
+.xoo-wsc-chng {
+	border-color: #cccccc !important;
+	background-color: var(--bs-white) !important;
+	color: var(--bs-black) !important;
+}
+
+.xoo-wsc-sm-front {
+	background-color: var(--bs-grey-light) !important;
+}
+
+/* Checkout and View cart: black; Continue shopping: outlined. */
+a.xoo-wsc-ft-btn.xoo-wsc-ft-btn-cart,
+a.xoo-wsc-ft-btn.xoo-wsc-ft-btn-checkout {
+	border: 1px solid var(--bs-black) !important;
+	border-radius: 0 !important;
+	background-color: var(--bs-black) !important;
+	color: var(--bs-white) !important;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+}
+
+a.xoo-wsc-ft-btn.xoo-wsc-ft-btn-checkout .amount {
+	color: var(--bs-white) !important;
+}
+
+a.xoo-wsc-ft-btn.xoo-wsc-ft-btn-continue,
+.xoo-wsc-empty-cart a.xoo-wsc-btn {
+	border: 1px solid var(--bs-black) !important;
+	border-radius: 0 !important;
+	background-color: var(--bs-white) !important;
+	color: var(--bs-black) !important;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+}
+
+a.xoo-wsc-ft-btn.xoo-wsc-ft-btn-cart:hover,
+a.xoo-wsc-ft-btn.xoo-wsc-ft-btn-checkout:hover,
+a.xoo-wsc-ft-btn.xoo-wsc-ft-btn-continue:hover,
+.xoo-wsc-empty-cart a.xoo-wsc-btn:hover {
+	border: 1px solid #333333 !important;
+	border-radius: 0 !important;
+	background-color: #333333 !important;
+	color: var(--bs-white) !important;
+}
+
+a.xoo-wsc-ft-btn.xoo-wsc-ft-btn-checkout:hover .amount {
+	color: var(--bs-white) !important;
+}
+
+/* Last strays: pure black text in the slide-out cart, the breadcrumb grey,
+   and faint shadows on fields and arrows. */
+.xoo-wsc-container b,
+.xoo-wsc-container strong {
+	color: var(--bs-black) !important;
+}
+
+.woocommerce .woocommerce-breadcrumb,
+.woocommerce .woocommerce-breadcrumb a {
+	color: var(--bs-grey) !important;
+}
+
+.woocommerce .woocommerce-breadcrumb a:hover {
+	color: var(--bs-black) !important;
+}
+
+.site-header .ast-header-account-wrap svg {
+	fill: var(--bs-white);
+}
+
+.bs-search input,
+.bs-search button,
+.bs-slider__arrow,
+body input:not(:focus),
+body select:not(:focus),
+body textarea:not(:focus) {
+	box-shadow: none !important;
+}
+
+.bs-buyinfo,
+.bs-buyinfo strong,
+.bs-paylist li {
+	color: var(--bs-black) !important;
+}
+
+.bs-slider__dot,
+.bs-rslider__arrow {
+	box-shadow: none !important;
+}
+
+.bs-rslider__dot,
+.bs-newsletter__form button {
+	box-shadow: none !important;
+}
+
+/* The slide-out cart's own illustrations in greyscale; product photos stay in colour. */
+.xoo-wsc-container img[src*="side-cart-woocommerce"] {
+	filter: grayscale(1);
 }
