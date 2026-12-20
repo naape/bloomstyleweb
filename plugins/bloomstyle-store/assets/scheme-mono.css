@@ -1933,3 +1933,39 @@ html body .ast-mobile-header-content .main-header-menu .sub-menu .menu-link {
 	font-size: 14px;
 	color: #333333 !important;
 }
+
+/* ---------- Phone menu: compact (1.70.2) ---------- */
+html body .ast-mobile-header-content .main-header-menu .menu-item > .menu-link {
+	min-height: 0 !important;
+	padding-block: 9px !important;
+	font-size: 14px !important;
+	line-height: 1.3 !important;
+}
+
+html body .ast-mobile-header-content .main-header-menu .menu-item > .ast-menu-toggle {
+	top: 0 !important;
+	height: 37px !important;
+	width: 44px !important;
+	padding: 0 !important;
+	line-height: 37px !important;
+	border: 0 !important;
+	box-shadow: none !important;
+}
+
+html body .ast-mobile-header-content .main-header-menu .menu-item > .ast-menu-toggle svg {
+	width: 12px;
+	height: 12px;
+}
+
+html body .ast-mobile-header-content .main-header-menu .sub-menu .menu-link {
+	padding-block: 8px !important;
+	font-size: 13.5px !important;
+}
+
+/* A long menu scrolls inside itself instead of covering the page. */
+html body .ast-mobile-header-content {
+	max-height: 60vh;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+	box-shadow: 0 8px 16px rgba(0, 0, 0, .08);
+}
