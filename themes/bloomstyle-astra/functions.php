@@ -102,6 +102,20 @@ function bloomstyle_astra_footer() {
 				<?php endif; ?>
 			</div>
 
+			<?php
+			$help = function_exists( 'bloomstyle_footer_help_links' ) ? bloomstyle_footer_help_links() : array();
+			if ( $help ) :
+				?>
+				<nav class="bs-footer__help" aria-label="<?php esc_attr_e( 'Help', 'bloomstyle-astra' ); ?>">
+					<h2><?php esc_html_e( 'Help', 'bloomstyle-astra' ); ?></h2>
+					<ul>
+						<?php foreach ( $help as $link ) : ?>
+							<li><a href="<?php echo esc_url( $link['url'] ); ?>"><?php echo esc_html( $link['title'] ); ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</nav>
+			<?php endif; ?>
+
 			<?php if ( '' !== $payments ) : ?>
 				<div class="bs-footer__pay">
 					<h2><?php esc_html_e( 'We accept', 'bloomstyle-astra' ); ?></h2>

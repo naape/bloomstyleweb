@@ -96,3 +96,5 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 inter.woff2 (Inter, Copyright 2016 The Inter Project Authors) and
 montserrat.woff2 (Montserrat, Copyright 2011 The Montserrat Project Authors)
 are also licensed under the SIL Open Font License, Version 1.1, above.
+poppins-500.woff2 and poppins-600.woff2 (Poppins, Copyright 2020 The Poppins
+Project Authors) are also licensed under the SIL Open Font License, Version 1.1.

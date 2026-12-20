@@ -1224,3 +1224,667 @@ body textarea:not(:focus) {
 	background: var(--bs-black) !important;
 	color: var(--bs-white) !important;
 }
+
+/* ---------- Footer: Help links ---------- */
+
+.bs-footer .bs-footer__grid:has(.bs-footer__help) {
+	grid-template-columns: minmax(0, 1fr) auto auto;
+	column-gap: 64px;
+}
+
+.bs-footer__help ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.bs-footer__help li {
+	margin: 0 0 8px;
+}
+
+.bs-footer__help a {
+	text-decoration: none;
+}
+
+.bs-footer__help a:hover,
+.bs-footer__help a:focus-visible {
+	color: var(--bs-white);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+	.bs-footer .bs-footer__grid:has(.bs-footer__help) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ---------- Phone menu button: white on the black header ---------- */
+.ast-mobile-header-wrap .ast-button-wrap .menu-toggle,
+.ast-mobile-header-wrap .ast-button-wrap .menu-toggle:hover,
+.ast-mobile-header-wrap .ast-button-wrap .menu-toggle:focus {
+	background: transparent !important;
+	border-color: transparent !important;
+	color: var(--bs-white) !important;
+}
+
+.ast-mobile-header-wrap .ast-button-wrap .menu-toggle .ast-mobile-svg,
+.ast-mobile-header-wrap .ast-button-wrap .menu-toggle svg {
+	fill: var(--bs-white) !important;
+	color: var(--bs-white) !important;
+}
+
+/* =====================================================================
+   Modern department-store look (1.70.0)
+   A slim translucent header, Poppins headings, pill buttons, rounded
+   cards with a thin border, discount labels and a warm off-white band
+   behind product lists. Colours stay black and white.
+   ===================================================================== */
+
+@font-face {
+	font-family: "Poppins";
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url("fonts/poppins-500.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Poppins";
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url("fonts/poppins-600.woff2") format("woff2");
+}
+
+:root {
+	--bs-serif: "Poppins", "Montserrat", Arial, sans-serif;
+	--bs-warm: #f8f7f4;
+	--bs-card-line: #eeeeee;
+	--bs-card-radius: 10px;
+}
+
+/* ---------- Header: slim, translucent, stays at the top ---------- */
+
+.site-header {
+	position: sticky;
+	top: 0;
+	z-index: 999;
+}
+
+.admin-bar .site-header {
+	top: 32px;
+}
+
+@media (max-width: 782px) {
+	.admin-bar .site-header {
+		top: 0;
+	}
+}
+
+.site-header .ast-primary-header-bar,
+.site-header .main-header-bar {
+	background: rgba(10, 10, 10, .92) !important;
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	border-bottom: 0 !important;
+}
+
+@media (min-width: 922px) {
+	.ast-desktop .ast-primary-header-bar .site-primary-header-wrap {
+		min-height: 64px;
+	}
+
+	.ast-desktop .ast-primary-header-bar .custom-logo {
+		max-height: 46px;
+		width: auto;
+	}
+
+	.ast-desktop .ast-primary-header-bar .site-header-primary-section-right {
+		gap: 18px;
+	}
+
+	/* Menu: mixed case, light, next to the search box. */
+	.ast-desktop .ast-primary-header-bar .main-header-menu {
+		flex-wrap: nowrap;
+	}
+
+	.ast-desktop .ast-primary-header-bar .main-header-menu > .menu-item > .menu-link,
+	.ast-desktop .ast-primary-header-bar .main-header-menu > .menu-item > .ast-menu-toggle {
+		padding-inline: 11px;
+		font-family: var(--bs-sans);
+		font-size: 13.6px;
+		font-weight: 500;
+		letter-spacing: .02em;
+		text-transform: none;
+		white-space: nowrap;
+	}
+
+	.ast-desktop .ast-primary-header-bar .main-header-menu:not(:hover) > .menu-item:not(.current-menu-item):not(.current-menu-ancestor) > .menu-link {
+		color: rgba(255, 255, 255, .85) !important;
+	}
+
+	.ast-desktop .ast-primary-header-bar .site-header-primary-section-right .ast-header-html,
+	.ast-desktop .ast-primary-header-bar .site-header-primary-section-right .ast-builder-html-element {
+		width: 210px;
+	}
+}
+
+@media (min-width: 922px) and (max-width: 1180px) {
+	.ast-desktop .ast-primary-header-bar .main-header-menu > .menu-item > .menu-link {
+		padding-inline: 7px;
+		font-size: 12.5px;
+	}
+
+	.ast-desktop .ast-primary-header-bar .site-header-primary-section-right {
+		gap: 10px;
+	}
+
+	.ast-desktop .ast-primary-header-bar .site-header-primary-section-right .ast-header-html,
+	.ast-desktop .ast-primary-header-bar .site-header-primary-section-right .ast-builder-html-element {
+		width: 150px;
+	}
+}
+
+/* Search: a dark pill with a thin light outline. */
+.site-header .bs-search,
+.site-header form.woocommerce-product-search,
+.site-header .search-form {
+	border-radius: 999px !important;
+	overflow: hidden;
+}
+
+.site-header .bs-search input[type="search"],
+.site-header form.woocommerce-product-search input[type="search"],
+.site-header .search-form input[type="search"] {
+	height: 38px !important;
+	padding-inline: 16px 40px !important;
+	border: 1px solid rgba(255, 255, 255, .35) !important;
+	border-radius: 999px !important;
+	background: rgba(255, 255, 255, .08) !important;
+	color: var(--bs-white) !important;
+	font-size: 13.6px !important;
+}
+
+.site-header .bs-search input[type="search"]::placeholder,
+.site-header form.woocommerce-product-search input[type="search"]::placeholder,
+.site-header .search-form input[type="search"]::placeholder {
+	color: rgba(255, 255, 255, .6) !important;
+}
+
+.site-header .bs-search input[type="search"]:focus,
+.site-header form.woocommerce-product-search input[type="search"]:focus,
+.site-header .search-form input[type="search"]:focus {
+	border-color: var(--bs-white) !important;
+	background: rgba(255, 255, 255, .14) !important;
+	outline: none;
+}
+
+.site-header .bs-search button,
+.site-header form.woocommerce-product-search button,
+.site-header .search-form button {
+	background: transparent !important;
+	color: var(--bs-white) !important;
+	border: 0 !important;
+}
+
+.site-header .bs-search button svg,
+.site-header form.woocommerce-product-search button svg,
+.site-header .search-form button svg {
+	color: var(--bs-white) !important;
+	stroke: currentColor;
+}
+
+/* ---------- Headings ---------- */
+
+h1, h2, h3,
+.bs-section__head h2,
+.bs-hero h1,
+.bs-hero h2 {
+	font-family: var(--bs-serif);
+	font-weight: 600;
+	letter-spacing: .01em;
+}
+
+.bs-section__head {
+	align-items: center;
+}
+
+.bs-section__head h2 {
+	font-size: clamp(24px, 2.4vw, 32px);
+}
+
+/* "View all": a small outlined pill with an arrow. */
+.bs-section__head > a {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 14px;
+	border: 1px solid #d9d9d9;
+	border-radius: 999px;
+	background: var(--bs-white);
+	color: var(--bs-black) !important;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none !important;
+	transition: border-color .2s ease, background-color .2s ease;
+}
+
+.bs-section__head > a::after {
+	content: "\2192";
+}
+
+.bs-section__head > a:hover,
+.bs-section__head > a:focus-visible {
+	border-color: var(--bs-black);
+}
+
+/* ---------- Buttons and fields: pill shaped ---------- */
+
+.bs-button,
+.button,
+button.button,
+a.button,
+input[type="submit"],
+.woocommerce a.button,
+.woocommerce button.button,
+.woocommerce input.button,
+.woocommerce #respond input#submit,
+.wc-block-components-button,
+.single_add_to_cart_button,
+.wc-buy-now-btn,
+.bs-newsletter button,
+.xoo-wsc-ft-btn,
+.bs-wa-ask {
+	border-radius: 999px !important;
+}
+
+.bs-newsletter input[type="email"],
+.bs-newsletter input[type="text"] {
+	border-radius: 999px !important;
+	padding-inline: 20px !important;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="number"],
+select,
+textarea,
+.select2-container .select2-selection {
+	border-radius: 8px !important;
+}
+
+/* ---------- Product cards ---------- */
+
+.bs-section:has(ul.products),
+.woocommerce-shop .site-content,
+.tax-product_cat .site-content,
+.post-type-archive-product .site-content {
+	background: var(--bs-warm);
+}
+
+ul.products li.product {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var(--bs-card-line);
+	border-radius: var(--bs-card-radius) !important;
+	background: var(--bs-white) !important;
+	transition: box-shadow .2s ease, border-color .2s ease;
+}
+
+ul.products li.product:hover {
+	border-color: #dddddd;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, .06);
+}
+
+ul.products li.product .astra-shop-thumbnail-wrap {
+	position: relative;
+	margin: 0 !important;
+	border-radius: 0 !important;
+	overflow: hidden;
+	background: var(--bs-grey-light);
+}
+
+ul.products li.product .astra-shop-thumbnail-wrap img {
+	aspect-ratio: 3 / 4 !important;
+	width: 100% !important;
+	height: auto !important;
+	object-fit: cover !important;
+	margin: 0 !important;
+	border-radius: 0 !important;
+	transition: transform .4s ease;
+}
+
+ul.products li.product:hover .astra-shop-thumbnail-wrap img {
+	transform: scale(1.03);
+}
+
+ul.products li.product .astra-shop-summary-wrap {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	padding: 12px 12px 14px !important;
+}
+
+ul.products li.product .ast-woo-product-category {
+	display: none !important;
+}
+
+ul.products li.product .woocommerce-loop-product__title {
+	overflow: hidden;
+	margin: 0 0 4px !important;
+	font-family: var(--bs-sans);
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	line-height: 1.35;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+ul.products li.product .price {
+	display: flex !important;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 6px;
+	margin-bottom: 8px !important;
+	font-size: 14px !important;
+	font-weight: 700 !important;
+}
+
+ul.products li.product .price del {
+	order: 2;
+	color: var(--bs-grey) !important;
+	font-size: 12px;
+	font-weight: 400;
+}
+
+ul.products li.product .price ins {
+	order: 1;
+	text-decoration: none;
+}
+
+ul.products li.product .bs-card-sizes {
+	margin: 0 0 8px;
+	font-size: 12px;
+}
+
+/* "Add to cart": a small outlined pill at the bottom right. */
+ul.products li.product .astra-shop-summary-wrap > .button {
+	align-self: flex-end;
+	width: auto !important;
+	margin-top: auto !important;
+	padding: 6px 16px !important;
+	min-height: 0 !important;
+	border: 1px solid var(--bs-black) !important;
+	border-radius: 999px !important;
+	background: var(--bs-white) !important;
+	color: var(--bs-black) !important;
+	font-size: 12px !important;
+	font-weight: 600 !important;
+	letter-spacing: .02em;
+	text-transform: none !important;
+	line-height: 1.4 !important;
+}
+
+ul.products li.product .astra-shop-summary-wrap > .button:hover,
+ul.products li.product .astra-shop-summary-wrap > .button:focus-visible {
+	background: var(--bs-black) !important;
+	color: var(--bs-white) !important;
+}
+
+/* Discount label: a small pill in the top right corner of the photo. */
+ul.products li.product .ast-onsale-card,
+.woocommerce span.onsale,
+.single-product .ast-onsale-card {
+	top: 10px !important;
+	right: 10px !important;
+	left: auto !important;
+	min-width: 0 !important;
+	min-height: 0 !important;
+	padding: 4px 9px !important;
+	border-radius: 999px !important;
+	background: var(--bs-black) !important;
+	color: var(--bs-white) !important;
+	font-size: 11px !important;
+	font-weight: 700 !important;
+	line-height: 1.2 !important;
+	letter-spacing: .02em;
+}
+
+/* Sold-out label: the same pill shape, bottom left. */
+ul.products li.product .ast-shop-product-out-of-stock {
+	border-radius: 999px !important;
+}
+
+/* Tighter grid, like a department store. */
+.woocommerce ul.products,
+.woocommerce-page ul.products {
+	column-gap: 14px !important;
+	row-gap: 16px !important;
+}
+
+@media (max-width: 767px) {
+	.woocommerce ul.products,
+	.woocommerce-page ul.products {
+		column-gap: 10px !important;
+		row-gap: 10px !important;
+	}
+
+	ul.products li.product .astra-shop-summary-wrap {
+		padding: 10px 10px 12px !important;
+	}
+
+	ul.products li.product .astra-shop-summary-wrap > .button {
+		width: auto !important;
+	}
+}
+
+/* ---------- Category tiles: photo with the name on it ---------- */
+
+.bs-cats li a {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	border-radius: var(--bs-card-radius);
+	isolation: isolate;
+}
+
+.bs-cats li a img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	margin: 0 !important;
+	border-radius: 0 !important;
+	transition: transform .4s ease;
+}
+
+.bs-cats li a:hover img {
+	transform: scale(1.04);
+}
+
+.bs-cats li a::after {
+	content: "";
+	position: absolute;
+	inset: 45% 0 0;
+	background: linear-gradient(to top, rgba(0, 0, 0, .65), rgba(0, 0, 0, 0));
+	pointer-events: none;
+}
+
+.bs-cats li a > span {
+	position: absolute;
+	right: 12px;
+	bottom: 12px;
+	left: 12px;
+	z-index: 1;
+	margin: 0 !important;
+	color: var(--bs-white) !important;
+	font-family: var(--bs-sans);
+	font-size: 14px !important;
+	font-weight: 700 !important;
+	letter-spacing: .06em;
+	text-align: left !important;
+	text-transform: uppercase;
+}
+
+.bs-cats li a > span small {
+	display: block;
+	margin-top: 2px;
+	color: rgba(255, 255, 255, .8) !important;
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: .02em;
+	text-transform: none;
+}
+
+/* ---------- Rounded panels ---------- */
+
+.bs-tile,
+.bs-offers > :first-child,
+.bs-offers__panel,
+.bs-buyinfo,
+.woocommerce-tabs,
+.bs-newsletter__inner input {
+	border-radius: var(--bs-card-radius) !important;
+}
+
+.bs-tile {
+	overflow: hidden;
+}
+
+.bs-steps .bs-step__num,
+.bs-steps li > span:first-child {
+	border-radius: 999px !important;
+}
+
+/* Slider dots and arrows: round. */
+.bs-slider__arrow,
+.bs-slider button,
+.bs-slider__dots button {
+	border-radius: 999px !important;
+}
+
+/* ---------- Product page ---------- */
+
+.single-product div.product .woocommerce-product-gallery img,
+.single-product div.product .woocommerce-product-gallery .flex-control-thumbs img {
+	border-radius: var(--bs-card-radius);
+}
+
+.single-product div.product .product_title {
+	font-family: var(--bs-serif);
+	font-weight: 600;
+}
+
+/* ---------- Side cart ---------- */
+
+.xoo-wsc-container .xoo-wsc-product img {
+	border-radius: 8px;
+}
+
+/* ---------- Fixes for the department-store look ---------- */
+
+/* Header search: no white box behind the dark pill. */
+html body .site-header .bs-search {
+	max-width: none;
+	border: 0 !important;
+	background: transparent !important;
+	position: relative;
+}
+
+html body .site-header .bs-search input[type="search"] {
+	width: 100%;
+	color: var(--bs-white) !important;
+}
+
+html body .site-header .bs-search button {
+	position: absolute;
+	top: 0;
+	right: 4px;
+	bottom: 0;
+	padding: 0 10px !important;
+	background: transparent !important;
+}
+
+html body .site-header .bs-search button svg {
+	width: 18px;
+	height: 18px;
+}
+
+/* Hero: smaller heading so the button stays clear of the slider arrows. */
+.bs-hero h1,
+.bs-hero h2 {
+	font-size: clamp(32px, 4vw, 54px) !important;
+	line-height: 1.1 !important;
+}
+
+.bs-slider .bs-hero .bs-banner__text {
+	padding-bottom: 56px;
+}
+
+/* Every remaining button: pill shaped. */
+html body .bs-tile .bs-button,
+html body .bs-newsletter .bs-newsletter__form button,
+html body .bs-offers .bs-button,
+html body .bs-hero .bs-button {
+	border-radius: 999px !important;
+}
+
+/* "How it works" numbers: round. */
+.bs-steps li::before {
+	border-radius: 999px !important;
+}
+
+/* The search box's wrapper takes only the box's width. */
+@media (min-width: 922px) {
+	.ast-desktop .site-header-primary-section-right > .site-header-focus-item:has(.ast-header-html) {
+		flex: 0 0 auto !important;
+		width: auto !important;
+		max-width: none !important;
+	}
+}
+
+/* Cards and panels: win over the older flat rules. */
+html body .woocommerce ul.products li.product,
+html body.woocommerce ul.products li.product,
+html body ul.products li.product {
+	overflow: hidden !important;
+	border: 1px solid var(--bs-card-line) !important;
+	border-radius: var(--bs-card-radius) !important;
+	background: var(--bs-white) !important;
+}
+
+html body .woocommerce ul.products li.product:hover,
+html body ul.products li.product:hover {
+	border-color: #dddddd !important;
+}
+
+html body .bs-tiles .bs-tile,
+html body .bs-offers > :first-child {
+	overflow: hidden;
+	border-radius: var(--bs-card-radius) !important;
+}
+
+html body .bs-tiles .bs-tile:not(.has-image):nth-child(2) {
+	border-radius: var(--bs-card-radius) !important;
+}
+
+html body .bs-tiles .bs-tile:not(.has-image):nth-child(2) .bs-button {
+	border-radius: 999px !important;
+}
+
+/* Product page, share links and filters: pill buttons too. */
+html body.single-product div.product form.cart .single_add_to_cart_button,
+html body .woocommerce div.product form.cart button.single_add_to_cart_button,
+html body .widget_price_filter .price_slider_amount .button,
+html body .woocommerce .widget_price_filter .price_slider_amount .button,
+html body .bs-share a {
+	border-radius: 999px !important;
+}
+
+html body .bs-share a {
+	overflow: hidden;
+}
