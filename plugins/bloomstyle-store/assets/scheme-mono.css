@@ -1969,3 +1969,27 @@ html body .ast-mobile-header-content {
 	-webkit-overflow-scrolling: touch;
 	box-shadow: 0 8px 16px rgba(0, 0, 0, .08);
 }
+
+/* ---------- Phone menu: smaller still (1.70.3) ---------- */
+html body .ast-mobile-header-content .main-header-menu .menu-item > .menu-link {
+	padding-block: 8px !important;
+	font-size: 14px !important;
+}
+
+html body .ast-mobile-header-content .main-header-menu .menu-item > .ast-menu-toggle {
+	height: 34px !important;
+	line-height: 34px !important;
+}
+
+/* The close button: plain white X, no dotted box. */
+html body .ast-mobile-header-wrap .menu-toggle,
+html body .ast-mobile-header-wrap .menu-toggle:focus {
+	outline: none !important;
+	box-shadow: none !important;
+	border: 0 !important;
+}
+
+html body .ast-mobile-header-wrap .menu-toggle:focus-visible {
+	outline: 2px solid var(--bs-white) !important;
+	outline-offset: 2px;
+}

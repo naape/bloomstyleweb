@@ -68,11 +68,11 @@ function bloomstyle_is_footer_help_item( $item ) {
 		|| in_array( $title, array( 'track your order', 'track order', 'about us', 'about', 'contact us', 'contact' ), true );
 }
 
-// Take those pages out of the header menu on computers.
+// Take those pages out of the header menu and the phone menu; they are in the footer.
 add_filter(
 	'wp_nav_menu_objects',
 	function ( $items, $args ) {
-		if ( ! bloomstyle_one_line_header() || empty( $args->theme_location ) || 'primary' !== $args->theme_location ) {
+		if ( ! bloomstyle_one_line_header() || empty( $args->theme_location ) || ! in_array( $args->theme_location, array( 'primary', 'mobile_menu' ), true ) ) {
 			return $items;
 		}
 		return array_values( array_filter( $items, function ( $item ) {
@@ -149,4 +149,55 @@ add_filter(
 	},
 	10,
 	3
+);
+
+// Phone menu: also close it by tapping outside it, by tapping one of its
+// links, or with the Escape key, so it can never get stuck open.
+add_action(
+	'wp_footer',
+	function () {
+		if ( ! bloomstyle_one_line_header() ) {
+			return;
+		}
+		?>
+		<script>
+		(function () {
+			function toggle() {
+				return document.querySelector('.ast-mobile-header-wrap .menu-toggle.toggled');
+			}
+			function close() {
+				var t = toggle();
+				if (t) {
+					t.click();
+				}
+			}
+			document.addEventListener('click', function (e) {
+				if (!toggle()) {
+					return;
+				}
+				var inMenu = e.target.closest('.ast-mobile-header-content');
+				var onButton = e.target.closest('.ast-mobile-header-wrap .menu-toggle');
+				if (onButton) {
+					return;
+				}
+				if (!inMenu) {
+					e.preventDefault();
+					close();
+					return;
+				}
+				var link = e.target.closest('a.menu-link');
+				if (link && link.getAttribute('href') && link.getAttribute('href') !== '#') {
+					setTimeout(close, 0);
+				}
+			}, true);
+			document.addEventListener('keydown', function (e) {
+				if (e.key === 'Escape') {
+					close();
+				}
+			});
+		})();
+		</script>
+		<?php
+	},
+	99
 );
