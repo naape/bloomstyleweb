@@ -1888,3 +1888,48 @@ html body .bs-share a {
 html body .bs-share a {
 	overflow: hidden;
 }
+
+/* ---------- Phone menu: black text on the white panel (1.70.1) ---------- */
+/* The white header-menu colours must not reach the phone menu. */
+html body .ast-mobile-header-content,
+html body .ast-mobile-popup-drawer .ast-mobile-popup-inner {
+	background: var(--bs-white) !important;
+	border-top: 1px solid var(--bs-grey-line);
+}
+
+html body .ast-mobile-header-content .main-header-menu .menu-item > .menu-link,
+html body .ast-mobile-header-content .main-header-menu:hover .menu-item > .menu-link,
+html body .ast-mobile-header-content .main-header-menu .menu-item > .ast-menu-toggle,
+html body .ast-mobile-popup-drawer .main-header-menu .menu-item > .menu-link,
+html body .ast-mobile-popup-drawer .main-header-menu .menu-item > .ast-menu-toggle {
+	color: var(--bs-black) !important;
+	background: transparent !important;
+	font-size: 15px;
+	font-weight: 500;
+	letter-spacing: .02em;
+	text-transform: none;
+	text-decoration: none !important;
+}
+
+html body .ast-mobile-header-content .main-header-menu .menu-item > .menu-link {
+	padding-block: 12px !important;
+	border-bottom: 1px solid var(--bs-grey-line) !important;
+}
+
+html body .ast-mobile-header-content .main-header-menu .menu-item > .ast-menu-toggle svg,
+html body .ast-mobile-header-content .main-header-menu .menu-item > .menu-link svg {
+	fill: var(--bs-black) !important;
+	color: var(--bs-black) !important;
+}
+
+html body .ast-mobile-header-content .main-header-menu .current-menu-item > .menu-link,
+html body .ast-mobile-header-content .main-header-menu .menu-item:hover > .menu-link {
+	color: var(--bs-black) !important;
+	font-weight: 700;
+}
+
+html body .ast-mobile-header-content .main-header-menu .sub-menu .menu-link {
+	padding-left: 32px !important;
+	font-size: 14px;
+	color: #333333 !important;
+}
