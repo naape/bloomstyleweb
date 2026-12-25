@@ -541,3 +541,17 @@ add_filter(
 		return 'woocommerce_single';
 	}
 );
+
+// The Handloom Sarees page follows the order set under Products → Sorting
+// (or the Position column of a CSV import), not newest first, so new stock
+// can be mixed in among the older pieces. A visitor's own sort choice still
+// wins, and every other page keeps the store's usual order.
+add_filter(
+	'woocommerce_default_catalog_orderby',
+	function ( $orderby ) {
+		if ( ! is_admin() && is_product_category( 'handloom-sarees' ) ) {
+			return 'menu_order';
+		}
+		return $orderby;
+	}
+);
