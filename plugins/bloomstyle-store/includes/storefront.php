@@ -161,6 +161,26 @@ add_shortcode(
 );
 
 /**
+ * Wrap a banner image so phones get the slot's phone image, when one is set.
+ *
+ * @param string $slot Slot key.
+ * @param string $img  The main image tag.
+ * @return string
+ */
+function bloomstyle_with_phone_image( $slot, $img ) {
+	$settings = bloomstyle_settings();
+	$phone    = isset( $settings[ $slot . '_phone_image' ] ) ? (int) $settings[ $slot . '_phone_image' ] : 0;
+	if ( ! $phone || ! wp_attachment_is_image( $phone ) ) {
+		return $img;
+	}
+	$srcset = wp_get_attachment_image_srcset( $phone, 'full' );
+	$srcset = $srcset ? $srcset : wp_get_attachment_image_url( $phone, 'full' );
+	$meta   = wp_get_attachment_metadata( $phone );
+	$size   = ! empty( $meta['width'] ) && ! empty( $meta['height'] ) ? ' width="' . (int) $meta['width'] . '" height="' . (int) $meta['height'] . '"' : '';
+	return '<picture><source media="(max-width: 600px)" srcset="' . esc_attr( $srcset ) . '" sizes="100vw"' . $size . '>' . $img . '</picture>';
+}
+
+/**
  * A main banner slide that is only a picture, with an optional phone version.
  *
  * @param string $slot  Slot key.
@@ -181,14 +201,7 @@ function bloomstyle_picture_slide( $slot, $image, $eager ) {
 			'fetchpriority' => $eager ? 'high' : 'auto',
 		)
 	);
-	$phone = (int) $settings[ $slot . '_phone_image' ];
-	if ( $phone && wp_attachment_is_image( $phone ) ) {
-		$srcset = wp_get_attachment_image_srcset( $phone, 'full' );
-		$srcset = $srcset ? $srcset : wp_get_attachment_image_url( $phone, 'full' );
-		$meta   = wp_get_attachment_metadata( $phone );
-		$size   = ! empty( $meta['width'] ) && ! empty( $meta['height'] ) ? ' width="' . (int) $meta['width'] . '" height="' . (int) $meta['height'] . '"' : '';
-		$img    = '<picture><source media="(max-width: 600px)" srcset="' . esc_attr( $srcset ) . '" sizes="100vw"' . $size . '>' . $img . '</picture>';
-	}
+	$img = bloomstyle_with_phone_image( $slot, $img );
 	if ( '' !== $settings[ $slot . '_url' ] ) {
 		$label = '' !== $settings[ $slot . '_button' ] ? $settings[ $slot . '_button' ] : __( 'Shop now', 'bloomstyle-store' );
 		$alt   = trim( (string) get_post_meta( $image, '_wp_attachment_image_alt', true ) );
@@ -238,7 +251,7 @@ function bloomstyle_banner( $slot, $class, $heading, $eager = false ) {
 			$attributes['loading']       = 'eager';
 			$attributes['fetchpriority'] = 'high';
 		}
-		$html .= wp_get_attachment_image( $image, 'full', false, $attributes );
+		$html .= bloomstyle_with_phone_image( $slot, wp_get_attachment_image( $image, 'full', false, $attributes ) );
 	}
 	$html .= '<div class="bs-banner__body"><div class="bs-banner__text">';
 	if ( '' !== $title ) {

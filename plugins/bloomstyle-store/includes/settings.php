@@ -505,7 +505,7 @@ function bloomstyle_render_settings() {
 		bloomstyle_field( $slot . '_url', __( 'Button link', 'bloomstyle-store' ), '', 'url' );
 		bloomstyle_plain_field( $slot );
 		if ( bloomstyle_is_hero_slot( $slot ) ) {
-			bloomstyle_image_field( $slot, $slot . '_phone_image', __( 'Phone image', 'bloomstyle-store' ), __( 'Optional, for a slide that is only a picture (heading and text left empty), such as an offer poster. A taller version for phones, about 1080 x 1350 pixels. Without it, phones show the main image, smaller.', 'bloomstyle-store' ) );
+			bloomstyle_image_field( $slot, $slot . '_phone_image', __( 'Phone image', 'bloomstyle-store' ), __( 'Optional. A taller version of the banner image for phones, about 1080 x 1350 pixels, shown on screens up to 600 pixels wide. Works for wide banner images and picture-only slides. Without it, phones show the main image, cropped to fit.', 'bloomstyle-store' ) );
 			bloomstyle_slide_place_field( $slot );
 		}
 		echo '</table>';
