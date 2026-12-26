@@ -241,7 +241,16 @@ function bloomstyle_banner( $slot, $class, $heading, $eager = false ) {
 	$meta = $image && 0 === strpos( $slot, 'hero' ) ? wp_get_attachment_metadata( $image ) : array();
 	$side = ! empty( $meta['width'] ) && ! empty( $meta['height'] ) && $meta['width'] / $meta['height'] < 1.6;
 
-	$html = '<div class="' . esc_attr( $class . ( $image && ! $side ? ' has-image' : '' ) . ( ! empty( $settings[ $slot . '_plain' ] ) ? ' is-plain' : '' ) ) . '">';
+	// A phone image is a finished design: phones show just the picture, linked
+	// to the button link, with the heading and text kept for screen readers.
+	$phone_id  = isset( $settings[ $slot . '_phone_image' ] ) ? (int) $settings[ $slot . '_phone_image' ] : 0;
+	$has_phone = $image && ! $side && $phone_id && wp_attachment_is_image( $phone_id );
+
+	$html = '<div class="' . esc_attr( $class . ( $image && ! $side ? ' has-image' : '' ) . ( $has_phone ? ' has-phone-image' : '' ) . ( ! empty( $settings[ $slot . '_plain' ] ) ? ' is-plain' : '' ) ) . '">';
+	if ( $has_phone && '' !== $settings[ $slot . '_url' ] ) {
+		$label = '' !== $settings[ $slot . '_button' ] ? $settings[ $slot . '_button' ] : ( '' !== $title ? $title : __( 'Shop now', 'bloomstyle-store' ) );
+		$html .= '<a class="bs-hero__phone-link" href="' . esc_url( $settings[ $slot . '_url' ] ) . '" aria-label="' . esc_attr( $label ) . '" tabindex="-1"></a>';
+	}
 	if ( $image && ! $side ) {
 		$attributes = array(
 			'class' => 'bs-banner__image',
